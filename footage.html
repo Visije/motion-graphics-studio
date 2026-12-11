@@ -5,2632 +5,1012 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>NEXORA — SaaS Experience</title>
-
-<!-- GOOGLE FONTS -->
-
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700\&family=Space+Grotesk:wght@400;500;600;700\&display=swap" rel="stylesheet">
-
-<!-- GSAP -->
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js"></script>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/ScrollTrigger.min.js"></script>
-
+<title>Footage Studio — 2D Animation</title>
 
 <style>
 
+/* =====================================
+   GLOBAL
+===================================== */
 
-
-/\* ===================================
-
-&#x20;  GLOBAL
-
-=================================== \*/
-
-
-
-\* {
-
-&#x20;   margin: 0;
-
-&#x20;   padding: 0;
-
-&#x20;   box-sizing: border-box;
-
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-
-
 
 :root {
-
-
-
-&#x20;   --background: #080b14;
-
-
-
-&#x20;   --surface: #101522;
-
-
-
-&#x20;   --surface-light: #171e30;
-
-
-
-&#x20;   --border: rgba(255,255,255,0.09);
-
-
-
-&#x20;   --white: #f5f7ff;
-
-
-
-&#x20;   --muted: #929bb0;
-
-
-
-&#x20;   --blue: #6b8cff;
-
-
-
-&#x20;   --cyan: #54dfff;
-
-
-
-&#x20;   --purple: #a17cff;
-
-
-
+    --bg: #090b11;
+    --panel: #11151e;
+    --panel2: #171d29;
+    --border: #272f3d;
+    --text: #edf2fa;
+    --muted: #8290a5;
+    --accent: #60d8ff;
+    --purple: #9c83ff;
 }
-
-
-
-html {
-
-&#x20;   scroll-behavior: auto;
-
-}
-
-
 
 body {
-
-
-
-&#x20;   background: var(--background);
-
-
-
-&#x20;   color: var(--white);
-
-
-
-&#x20;   font-family: 'DM Sans', sans-serif;
-
-
-
-&#x20;   overflow-x: hidden;
-
-
-
+    background: var(--bg);
+    color: var(--text);
+    font-family: Inter, Arial, sans-serif;
+    overflow: hidden;
 }
 
-
-
-a {
-
-&#x20;   text-decoration: none;
-
-&#x20;   color: inherit;
-
+button, input, textarea, select {
+    font: inherit;
 }
-
-
 
 button {
-
-&#x20;   font-family: inherit;
-
-&#x20;   cursor: pointer;
-
+    cursor: pointer;
 }
-
-
-
-.container {
-
-
 
-&#x20;   width: min(1200px, 90%);
 
+/* =====================================
+   APPLICATION LAYOUT
+===================================== */
 
+.app {
+    width: 100vw;
+    height: 100vh;
 
-&#x20;   margin: auto;
+    display: grid;
 
+    grid-template-rows: 58px 1fr 175px;
 
-
+    overflow: hidden;
 }
-
 
 
-.section-padding {
+/* =====================================
+   TOP BAR
+===================================== */
 
+.topbar {
 
+    background: #10141c;
 
-&#x20;   padding: 120px 0;
+    border-bottom: 1px solid var(--border);
 
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
 
+    padding: 0 22px;
 
+    z-index: 10;
 }
-
-
-
-
-
-/\* ===================================
-
-&#x20;  BACKGROUND
-
-=================================== \*/
-
-
-
-.background-glow {
-
-
-
-&#x20;   position: fixed;
-
-
-
-&#x20;   width: 600px;
-
-&#x20;   height: 600px;
-
-
-
-&#x20;   border-radius: 50%;
-
-
 
-&#x20;   background: #365bff;
+.brand {
 
+    display: flex;
+    align-items: center;
+    gap: 12px;
 
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 2px;
 
-&#x20;   filter: blur(180px);
-
-
-
-&#x20;   opacity: 0.12;
-
-
-
-&#x20;   pointer-events: none;
-
-
-
-&#x20;   z-index: -1;
-
-
-
-&#x20;   top: -200px;
-
-&#x20;   left: 30%;
-
-
-
 }
-
-
-
-.grid-background {
-
-
-
-&#x20;   position: fixed;
-
-
-
-&#x20;   inset: 0;
-
-
-
-&#x20;   pointer-events: none;
-
-
-
-&#x20;   z-index: -1;
-
 
+.brand-icon {
 
-&#x20;   background-image:
+    width: 29px;
+    height: 29px;
 
+    background: linear-gradient(
+        135deg,
+        #55e0ff,
+        #8d79ff
+    );
 
+    border-radius: 8px;
 
-&#x20;       linear-gradient(
+    display: grid;
+    place-items: center;
 
-&#x20;           rgba(255,255,255,0.025) 1px,
+    color: #080c15;
 
-&#x20;           transparent 1px
+    font-weight: 900;
 
-&#x20;       ),
-
-
-
-&#x20;       linear-gradient(
-
-&#x20;           90deg,
-
-&#x20;           rgba(255,255,255,0.025) 1px,
-
-&#x20;           transparent 1px
-
-&#x20;       );
-
-
-
-&#x20;   background-size: 70px 70px;
-
-
-
-&#x20;   mask-image:
-
-&#x20;       linear-gradient(
-
-&#x20;           to bottom,
-
-&#x20;           black,
-
-&#x20;           transparent 85%
-
-&#x20;       );
-
-
-
 }
-
-
-
-
-
-/\* ===================================
-
-&#x20;  NAVIGATION
-
-=================================== \*/
-
-
-
-.navbar {
-
 
-
-&#x20;   height: 85px;
-
-
-
-&#x20;   display: flex;
-
-
-
-&#x20;   align-items: center;
-
-
-
-&#x20;   justify-content: space-between;
-
-
-
-&#x20;   border-bottom: 1px solid var(--border);
-
-
-
-&#x20;   position: relative;
-
-
-
-&#x20;   z-index: 100;
-
-
-
+.brand span {
+    color: var(--accent);
 }
-
-
-
-.logo {
-
-
-
-&#x20;   font-family: 'Space Grotesk', sans-serif;
-
-
-
-&#x20;   font-size: 25px;
-
 
+.top-actions {
 
-&#x20;   font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 
-
-
-&#x20;   letter-spacing: -1px;
-
-
-
 }
-
-
-
-.logo span {
 
+.status {
 
+    font-size: 11px;
+    color: #70e5a8;
 
-&#x20;   color: var(--blue);
+    display: flex;
+    align-items: center;
+    gap: 7px;
 
-
-
 }
 
+.status::before {
 
+    content: "";
 
-.nav-links {
+    width: 7px;
+    height: 7px;
 
+    background: #70e5a8;
+    border-radius: 50%;
 
+}
 
-&#x20;   display: flex;
 
+/* =====================================
+   MAIN WORKSPACE
+===================================== */
 
+.workspace {
 
-&#x20;   gap: 35px;
+    display: grid;
 
+    grid-template-columns: 320px 1fr 270px;
 
+    min-height: 0;
 
 }
 
 
+/* =====================================
+   LEFT PANEL
+===================================== */
 
-.nav-links a {
+.left-panel {
 
+    background: var(--panel);
 
+    border-right: 1px solid var(--border);
 
-&#x20;   color: var(--muted);
+    padding: 20px;
 
+    overflow-y: auto;
 
+}
 
-&#x20;   font-size: 13px;
+.panel-heading {
 
+    font-size: 11px;
 
+    letter-spacing: 2px;
 
-&#x20;   transition: color .3s;
+    color: var(--muted);
 
+    font-weight: 700;
 
+    margin-bottom: 20px;
 
 }
 
+.label {
 
+    display: block;
 
-.nav-links a:hover {
+    color: #c2ccda;
 
+    font-size: 12px;
 
+    margin-bottom: 10px;
 
-&#x20;   color: white;
-
-
-
 }
-
 
+.prompt-box {
 
-.nav-actions {
+    width: 100%;
 
+    min-height: 155px;
 
+    resize: vertical;
 
-&#x20;   display: flex;
+    background: #0b1019;
 
+    border: 1px solid #303b4d;
 
+    border-radius: 9px;
 
-&#x20;   align-items: center;
+    color: white;
 
+    padding: 13px;
 
+    font-size: 13px;
 
-&#x20;   gap: 20px;
+    line-height: 1.7;
 
+    outline: none;
 
+    transition: 0.2s;
 
 }
 
+.prompt-box:focus {
 
+    border-color: var(--accent);
 
-.login {
-
-
-
-&#x20;   color: var(--muted);
-
-
-
-&#x20;   font-size: 13px;
-
-
-
 }
-
-
-
-.nav-button {
-
-
-
-&#x20;   background: white;
-
 
+.prompt-box::placeholder {
 
-&#x20;   color: #080b14;
+    color: #637188;
 
-
-
-&#x20;   padding: 12px 20px;
-
+}
 
 
-&#x20;   border-radius: 7px;
+.generate-btn {
 
+    width: 100%;
 
+    margin-top: 12px;
 
-&#x20;   font-size: 13px;
+    padding: 14px;
 
+    border: none;
 
+    border-radius: 8px;
 
-&#x20;   font-weight: 700;
+    background: linear-gradient(
+        100deg,
+        #45c9f5,
+        #8d79ff
+    );
 
+    color: #07101a;
 
+    font-weight: 800;
 
-&#x20;   transition: .3s;
+    font-size: 12px;
 
+    letter-spacing: 1px;
 
+    transition: 0.2s;
 
 }
-
-
-
-.nav-button:hover {
-
 
+.generate-btn:hover {
 
-&#x20;   background: var(--cyan);
+    filter: brightness(1.15);
 
+    transform: translateY(-2px);
 
-
-&#x20;   transform: translateY(-3px);
-
-
-
 }
-
-
-
-
 
-/\* ===================================
+.generate-btn:disabled {
 
-&#x20;  HERO
+    opacity: 0.5;
+    cursor: wait;
 
-=================================== \*/
-
-
-
-.hero {
-
-
-
-&#x20;   min-height: 850px;
-
-
+}
 
-&#x20;   display: flex;
 
+.divider {
 
+    height: 1px;
 
-&#x20;   flex-direction: column;
+    background: var(--border);
 
+    margin: 25px 0;
 
+}
 
-&#x20;   align-items: center;
 
+/* PRESETS */
 
+.presets {
 
-&#x20;   justify-content: center;
+    display: grid;
 
+    grid-template-columns: 1fr 1fr;
 
+    gap: 9px;
 
-&#x20;   text-align: center;
+}
 
+.preset {
 
+    padding: 12px 8px;
 
-&#x20;   padding: 90px 0 0;
+    background: #191f2b;
 
+    border: 1px solid #303b4d;
 
+    border-radius: 7px;
 
-&#x20;   position: relative;
+    color: #c5d0df;
 
+    font-size: 11px;
 
+    transition: 0.2s;
 
 }
-
 
+.preset:hover {
 
-.announcement {
+    border-color: var(--accent);
+    color: white;
 
+}
 
 
-&#x20;   border: 1px solid rgba(107,140,255,.35);
+/* SETTINGS */
 
+.setting {
 
+    margin-bottom: 19px;
 
-&#x20;   background: rgba(107,140,255,.08);
+}
 
+.setting input[type="range"] {
 
+    width: 100%;
 
-&#x20;   padding: 9px 17px;
+    accent-color: var(--accent);
 
+}
 
+.setting select {
 
-&#x20;   border-radius: 30px;
+    width: 100%;
 
+    padding: 10px;
 
+    background: #0b1019;
 
-&#x20;   color: #b9c8ff;
+    color: white;
 
+    border: 1px solid #303b4d;
 
+    border-radius: 6px;
 
-&#x20;   font-size: 11px;
+}
 
 
+/* =====================================
+   CENTER VIEWPORT
+===================================== */
 
-&#x20;   letter-spacing: 1px;
+.viewport {
 
+    background: #080b12;
 
+    display: flex;
 
-&#x20;   margin-bottom: 30px;
+    flex-direction: column;
 
+    min-width: 0;
 
+    min-height: 0;
 
 }
 
+.viewport-toolbar {
 
+    height: 48px;
 
-.announcement span {
+    display: flex;
 
+    align-items: center;
 
+    justify-content: space-between;
 
-&#x20;   color: var(--cyan);
+    padding: 0 18px;
 
+    border-bottom: 1px solid var(--border);
 
+    background: #10141c;
 
-&#x20;   margin-right: 8px;
-
-
-
 }
-
-
-
-.hero h1 {
-
-
 
-&#x20;   font-family: 'Space Grotesk', sans-serif;
+.viewport-toolbar span {
 
+    color: var(--muted);
 
+    font-size: 11px;
 
-&#x20;   font-size: clamp(55px, 8vw, 100px);
+}
 
+.resolution {
 
+    color: var(--accent) !important;
 
-&#x20;   line-height: 1.04;
+}
 
+.canvas-area {
 
+    flex: 1;
 
-&#x20;   letter-spacing: -6px;
+    display: flex;
 
+    justify-content: center;
 
+    align-items: center;
 
-&#x20;   max-width: 950px;
+    min-height: 0;
 
+    padding: 25px;
 
+    overflow: hidden;
 
 }
-
-
 
-.gradient-text {
+.canvas-wrapper {
 
+    width: min(100%, 1100px);
 
+    aspect-ratio: 16 / 9;
 
-&#x20;   background: linear-gradient(
+    position: relative;
 
-&#x20;       100deg,
+    background: #18243a;
 
-&#x20;       #70a2ff,
+    box-shadow: 0 20px 80px rgba(0,0,0,.5);
 
-&#x20;       #b49aff,
-
-&#x20;       #54dfff
-
-&#x20;   );
+}
 
+#animationCanvas {
 
+    width: 100%;
+    height: 100%;
 
-&#x20;   background-clip: text;
+    display: block;
 
+}
 
 
-&#x20;   -webkit-background-clip: text;
+/* =====================================
+   RIGHT PANEL
+===================================== */
 
+.right-panel {
 
+    background: var(--panel);
 
-&#x20;   color: transparent;
+    border-left: 1px solid var(--border);
 
+    padding: 20px;
 
+    overflow-y: auto;
 
 }
 
+.property-group {
 
+    margin-bottom: 25px;
 
-.hero-description {
+}
 
+.property-title {
 
+    font-size: 12px;
 
-&#x20;   max-width: 590px;
+    font-weight: 700;
 
+    margin-bottom: 16px;
 
+}
 
-&#x20;   margin-top: 28px;
+.property-row {
 
+    margin-bottom: 16px;
 
+}
 
-&#x20;   color: var(--muted);
+.property-row label {
 
+    display: block;
 
+    color: var(--muted);
 
-&#x20;   font-size: 16px;
+    font-size: 11px;
 
+    margin-bottom: 8px;
 
+}
 
-&#x20;   line-height: 1.8;
+.property-row input[type="range"] {
 
+    width: 100%;
 
+    accent-color: var(--accent);
 
 }
 
+.property-row input[type="color"] {
 
+    width: 100%;
 
-.hero-buttons {
+    height: 35px;
 
+    border: none;
 
+    background: none;
 
-&#x20;   display: flex;
+    cursor: pointer;
 
+}
 
+.property-row select {
 
-&#x20;   gap: 15px;
+    width: 100%;
 
+    padding: 9px;
 
+    color: white;
 
-&#x20;   margin-top: 35px;
+    background: #0b1019;
 
+    border: 1px solid var(--border);
 
+    border-radius: 6px;
 
 }
-
-
-
-.primary-button {
 
+.info-box {
 
+    background: #171e2b;
 
-&#x20;   background: #ffffff;
+    border: 1px solid #303b4d;
 
+    border-radius: 8px;
 
+    padding: 13px;
 
-&#x20;   color: #090d19;
+    color: #9baabe;
 
+    font-size: 11px;
 
+    line-height: 1.7;
 
-&#x20;   padding: 16px 26px;
+}
 
 
+/* =====================================
+   TIMELINE
+===================================== */
 
-&#x20;   border-radius: 7px;
+.timeline {
 
+    background: #10141c;
 
+    border-top: 1px solid var(--border);
 
-&#x20;   font-weight: 700;
+    padding: 12px 20px;
 
+    display: flex;
 
+    flex-direction: column;
 
-&#x20;   font-size: 13px;
+    gap: 10px;
 
+}
 
+.timeline-top {
 
-&#x20;   transition: .3s;
+    display: flex;
 
+    justify-content: space-between;
 
+    align-items: center;
 
 }
-
-
 
-.primary-button:hover {
+.playback {
 
+    display: flex;
 
+    align-items: center;
 
-&#x20;   background: var(--cyan);
+    gap: 9px;
 
-
+}
 
-&#x20;   transform: translateY(-4px);
+.control-btn {
 
+    width: 32px;
+    height: 30px;
 
+    border: 1px solid var(--border);
 
-&#x20;   box-shadow: 0 10px 35px rgba(84,223,255,.2);
+    background: #1b2230;
 
+    color: white;
 
+    border-radius: 5px;
 
 }
-
-
 
-.secondary-button {
+.control-btn:hover {
 
+    border-color: var(--accent);
 
-
-&#x20;   border: 1px solid var(--border);
+}
 
+.timecode {
 
+    font-size: 12px;
 
-&#x20;   padding: 16px 26px;
+    color: var(--accent);
 
+    font-family: monospace;
 
+    margin-left: 10px;
 
-&#x20;   border-radius: 7px;
+}
 
+.export-btn {
 
+    background: #54d8ff;
 
-&#x20;   font-size: 13px;
+    color: #07101a;
 
+    padding: 9px 18px;
 
+    border: none;
 
-&#x20;   color: white;
+    border-radius: 5px;
 
+    font-size: 11px;
 
+    font-weight: 800;
 
-&#x20;   transition: .3s;
+}
 
+.export-btn:disabled {
 
+    opacity: 0.5;
+    cursor: wait;
 
 }
 
 
+/* TIMELINE TRACK */
 
-.secondary-button:hover {
+.track-area {
 
+    position: relative;
 
+    height: 70px;
 
-&#x20;   border-color: var(--blue);
+    background: #0b1018;
 
+    border: 1px solid #293346;
 
+    border-radius: 5px;
 
-&#x20;   background: rgba(107,140,255,.1);
+    overflow: hidden;
 
-
-
 }
-
-
 
+.ruler {
 
+    height: 24px;
 
-/\* ===================================
+    display: flex;
 
-&#x20;  HERO DASHBOARD
+    justify-content: space-between;
 
-=================================== \*/
+    padding: 5px 10px;
 
+    color: #8290a5;
 
+    font-size: 10px;
 
-.dashboard-wrapper {
+    border-bottom: 1px solid #293346;
 
-
-
-&#x20;   width: min(1000px, 95%);
-
-
+}
 
-&#x20;   margin: 100px auto 0;
+.track {
 
+    position: absolute;
 
+    top: 30px;
 
-&#x20;   position: relative;
+    left: 8px;
 
+    right: 8px;
 
+    height: 30px;
 
-&#x20;   perspective: 1200px;
+    background: linear-gradient(
+        90deg,
+        rgba(84,216,255,.15),
+        rgba(156,131,255,.15)
+    );
 
+    border: 1px solid rgba(84,216,255,.5);
 
+    border-radius: 4px;
 
 }
-
-
-
-.dashboard {
 
+.playhead {
 
+    position: absolute;
 
-&#x20;   background: #101625;
+    top: 0;
 
+    left: 0%;
 
+    width: 2px;
 
-&#x20;   border: 1px solid rgba(255,255,255,.13);
+    height: 100%;
 
+    background: #ffcf67;
 
+    z-index: 3;
 
-&#x20;   border-radius: 16px;
+    pointer-events: none;
 
-
-
-&#x20;   padding: 20px;
-
-
+}
 
-&#x20;   box-shadow:
+.scrubber {
 
+    position: absolute;
 
+    inset: 0;
 
-&#x20;       0 40px 100px rgba(0,0,0,.5),
+    width: 100%;
 
+    height: 100%;
 
+    opacity: 0;
 
-&#x20;       0 0 80px rgba(77,110,255,.12);
+    cursor: pointer;
 
+    z-index: 5;
 
+}
 
-&#x20;   transform: rotateX(5deg);
 
+/* =====================================
+   RESPONSIVE
+===================================== */
 
+@media(max-width:1050px) {
 
-&#x20;   position: relative;
+    .workspace {
 
+        grid-template-columns: 260px 1fr;
 
+    }
 
-&#x20;   overflow: hidden;
+    .right-panel {
 
+        display: none;
 
+    }
 
 }
 
+@media(max-width:650px) {
 
+    .app {
 
-.dashboard-top {
+        grid-template-rows: 55px 1fr 150px;
 
+    }
 
+    .workspace {
 
-&#x20;   display: flex;
+        grid-template-columns: 1fr;
 
+    }
 
+    .left-panel {
 
-&#x20;   justify-content: space-between;
+        display: none;
 
+    }
 
+    .brand {
 
-&#x20;   align-items: center;
+        font-size: 12px;
 
+    }
 
+    .status {
 
-&#x20;   padding-bottom: 20px;
+        display: none;
 
+    }
 
+    .canvas-area {
 
-&#x20;   border-bottom: 1px solid var(--border);
+        padding: 10px;
 
+    }
 
-
 }
-
-
-
-.dashboard-title {
-
-
-
-&#x20;   font-size: 14px;
-
-
-
-&#x20;   font-weight: 700;
-
-
-
-}
-
-
-
-.dashboard-status {
-
-
-
-&#x20;   color: #70e8bd;
-
-
-
-&#x20;   font-size: 11px;
-
-
-
-}
-
-
-
-.dashboard-body {
-
-
-
-&#x20;   display: grid;
-
-
-
-&#x20;   grid-template-columns: 1fr 1fr 1fr;
-
-
-
-&#x20;   gap: 15px;
-
-
-
-&#x20;   margin-top: 20px;
-
-
-
-}
-
-
-
-.stat-card {
-
-
-
-&#x20;   background: #171f30;
-
-
-
-&#x20;   padding: 20px;
-
-
-
-&#x20;   border: 1px solid var(--border);
-
-
-
-&#x20;   border-radius: 9px;
-
-
-
-}
-
-
-
-.stat-label {
-
-
-
-&#x20;   font-size: 11px;
-
-
-
-&#x20;   color: var(--muted);
-
-
-
-}
-
-
-
-.stat-number {
-
-
-
-&#x20;   font-family: 'Space Grotesk';
-
-
-
-&#x20;   font-size: 30px;
-
-
-
-&#x20;   margin-top: 12px;
-
-
-
-}
-
-
-
-.stat-change {
-
-
-
-&#x20;   color: #6be3b2;
-
-
-
-&#x20;   font-size: 11px;
-
-
-
-&#x20;   margin-top: 5px;
-
-
-
-}
-
-
-
-.chart-card {
-
-
-
-&#x20;   grid-column: span 3;
-
-
-
-&#x20;   height: 190px;
-
-
-
-&#x20;   background: #171f30;
-
-
-
-&#x20;   border-radius: 9px;
-
-
-
-&#x20;   border: 1px solid var(--border);
-
-
-
-&#x20;   padding: 20px;
-
-
-
-}
-
-
-
-.chart-title {
-
-
-
-&#x20;   font-size: 12px;
-
-
-
-&#x20;   color: var(--muted);
-
-
-
-&#x20;   margin-bottom: 20px;
-
-
-
-}
-
-
-
-.chart {
-
-
-
-&#x20;   height: 115px;
-
-
-
-&#x20;   display: flex;
-
-
-
-&#x20;   align-items: end;
-
-
-
-&#x20;   gap: 12px;
-
-
-
-}
-
-
-
-.bar {
-
-
-
-&#x20;   flex: 1;
-
-
-
-&#x20;   border-radius: 4px 4px 0 0;
-
-
-
-&#x20;   background: linear-gradient(
-
-&#x20;       to top,
-
-&#x20;       #506aff,
-
-&#x20;       #54dfff
-
-&#x20;   );
-
-
-
-&#x20;   height: 0%;
-
-
-
-&#x20;   opacity: .85;
-
-
-
-}
-
-
-
-
-
-/\* FLOATING CARDS \*/
-
-
-
-.floating-card {
-
-
-
-&#x20;   position: absolute;
-
-
-
-&#x20;   padding: 17px 22px;
-
-
-
-&#x20;   background: rgba(25,35,57,.95);
-
-
-
-&#x20;   border: 1px solid rgba(255,255,255,.13);
-
-
-
-&#x20;   backdrop-filter: blur(20px);
-
-
-
-&#x20;   border-radius: 10px;
-
-
-
-&#x20;   box-shadow: 0 15px 50px rgba(0,0,0,.3);
-
-
-
-&#x20;   font-size: 12px;
-
-
-
-}
-
-
-
-.floating-one {
-
-
-
-&#x20;   top: 18%;
-
-
-
-&#x20;   left: -90px;
-
-
-
-}
-
-
-
-.floating-two {
-
-
-
-&#x20;   bottom: 18%;
-
-
-
-&#x20;   right: -80px;
-
-
-
-}
-
-
-
-.float-number {
-
-
-
-&#x20;   font-size: 22px;
-
-
-
-&#x20;   font-weight: 700;
-
-
-
-&#x20;   margin-top: 8px;
-
-
-
-&#x20;   color: var(--cyan);
-
-
-
-}
-
-
-
-
-
-/\* ===================================
-
-&#x20;  TRUST SECTION
-
-=================================== \*/
-
-
-
-.trust-section {
-
-
-
-&#x20;   padding: 110px 0;
-
-
-
-&#x20;   text-align: center;
-
-
-
-}
-
-
-
-.trust-section p {
-
-
-
-&#x20;   color: var(--muted);
-
-
-
-&#x20;   font-size: 12px;
-
-
-
-&#x20;   letter-spacing: 2px;
-
-
-
-&#x20;   margin-bottom: 40px;
-
-
-
-}
-
-
-
-.brand-list {
-
-
-
-&#x20;   display: flex;
-
-
-
-&#x20;   justify-content: center;
-
-
-
-&#x20;   flex-wrap: wrap;
-
-
-
-&#x20;   gap: 70px;
-
-
-
-&#x20;   color: #647087;
-
-
-
-&#x20;   font-family: 'Space Grotesk';
-
-
-
-&#x20;   font-size: 23px;
-
-
-
-&#x20;   font-weight: 700;
-
-
-
-}
-
-
-
-
-
-/\* ===================================
-
-&#x20;  SECTION HEADINGS
-
-=================================== \*/
-
-
-
-.section-heading {
-
-
-
-&#x20;   text-align: center;
-
-
-
-&#x20;   margin-bottom: 65px;
-
-
-
-}
-
-
-
-.section-heading span {
-
-
-
-&#x20;   color: var(--cyan);
-
-
-
-&#x20;   font-size: 11px;
-
-
-
-&#x20;   letter-spacing: 3px;
-
-
-
-}
-
-
-
-.section-heading h2 {
-
-
-
-&#x20;   font-family: 'Space Grotesk';
-
-
-
-&#x20;   font-size: clamp(35px, 5vw, 58px);
-
-
-
-&#x20;   margin-top: 20px;
-
-
-
-&#x20;   letter-spacing: -2px;
-
-
-
-}
-
-
-
-.section-heading p {
-
-
-
-&#x20;   color: var(--muted);
-
-
-
-&#x20;   max-width: 550px;
-
-
-
-&#x20;   margin: 20px auto 0;
-
-
-
-&#x20;   line-height: 1.8;
-
-
-
-&#x20;   font-size: 14px;
-
-
-
-}
-
-
-
-
-
-/\* ===================================
-
-&#x20;  FEATURES
-
-=================================== \*/
-
-
-
-.features-grid {
-
-
-
-&#x20;   display: grid;
-
-
-
-&#x20;   grid-template-columns: repeat(3, 1fr);
-
-
-
-&#x20;   gap: 18px;
-
-
-
-}
-
-
-
-.feature-card {
-
-
-
-&#x20;   background: linear-gradient(
-
-&#x20;       145deg,
-
-&#x20;       #151d30,
-
-&#x20;       #0e1422
-
-&#x20;   );
-
-
-
-&#x20;   border: 1px solid var(--border);
-
-
-
-&#x20;   border-radius: 13px;
-
-
-
-&#x20;   padding: 32px;
-
-
-
-&#x20;   min-height: 250px;
-
-
-
-&#x20;   transition: .4s;
-
-
-
-}
-
-
-
-.feature-card:hover {
-
-
-
-&#x20;   transform: translateY(-9px);
-
-
-
-&#x20;   border-color: rgba(84,223,255,.5);
-
-
-
-&#x20;   background: #18243b;
-
-
-
-}
-
-
-
-.feature-icon {
-
-
-
-&#x20;   width: 45px;
-
-
-
-&#x20;   height: 45px;
-
-
-
-&#x20;   border-radius: 12px;
-
-
-
-&#x20;   background: rgba(107,140,255,.15);
-
-
-
-&#x20;   display: flex;
-
-
-
-&#x20;   align-items: center;
-
-
-
-&#x20;   justify-content: center;
-
-
-
-&#x20;   color: var(--cyan);
-
-
-
-&#x20;   font-size: 22px;
-
-
-
-&#x20;   margin-bottom: 30px;
-
-
-
-}
-
-
-
-.feature-card h3 {
-
-
-
-&#x20;   font-size: 19px;
-
-
-
-&#x20;   margin-bottom: 14px;
-
-
-
-}
-
-
-
-.feature-card p {
-
-
-
-&#x20;   font-size: 13px;
-
-
-
-&#x20;   color: var(--muted);
-
-
-
-&#x20;   line-height: 1.8;
-
-
-
-}
-
-
-
-
-
-/\* ===================================
-
-&#x20;  PRODUCT SHOWCASE
-
-=================================== \*/
-
-
-
-.product-section {
-
-
-
-&#x20;   display: grid;
-
-
-
-&#x20;   grid-template-columns: 1fr 1fr;
-
-
-
-&#x20;   align-items: center;
-
-
-
-&#x20;   gap: 90px;
-
-
-
-}
-
-
-
-.product-content span {
-
-
-
-&#x20;   color: var(--cyan);
-
-
-
-&#x20;   font-size: 11px;
-
-
-
-&#x20;   letter-spacing: 3px;
-
-
-
-}
-
-
-
-.product-content h2 {
-
-
-
-&#x20;   font-family: 'Space Grotesk';
-
-
-
-&#x20;   font-size: clamp(38px, 5vw, 60px);
-
-
-
-&#x20;   line-height: 1.1;
-
-
-
-&#x20;   margin: 25px 0;
-
-
-
-}
-
-
-
-.product-content p {
-
-
-
-&#x20;   color: var(--muted);
-
-
-
-&#x20;   font-size: 14px;
-
-
-
-&#x20;   line-height: 1.9;
-
-
-
-}
-
-
-
-.product-points {
-
-
-
-&#x20;   margin-top: 30px;
-
-
-
-}
-
-
-
-.product-points div {
-
-
-
-&#x20;   padding: 13px 0;
-
-
-
-&#x20;   border-bottom: 1px solid var(--border);
-
-
-
-&#x20;   color: #d5dced;
-
-
-
-&#x20;   font-size: 13px;
-
-
-
-}
-
-
-
-.product-points div::before {
-
-
-
-&#x20;   content: "✓";
-
-
-
-&#x20;   color: var(--cyan);
-
-
-
-&#x20;   margin-right: 12px;
-
-
-
-}
-
-
-
-
-
-/\* PRODUCT VISUAL \*/
-
-
-
-.product-visual {
-
-
-
-&#x20;   min-height: 420px;
-
-
-
-&#x20;   background:
-
-
-
-&#x20;       radial-gradient(
-
-&#x20;           circle at center,
-
-&#x20;           #263d78,
-
-&#x20;           #11192b 70%
-
-&#x20;       );
-
-
-
-&#x20;   border: 1px solid var(--border);
-
-
-
-&#x20;   border-radius: 20px;
-
-
-
-&#x20;   position: relative;
-
-
-
-&#x20;   display: flex;
-
-
-
-&#x20;   align-items: center;
-
-
-
-&#x20;   justify-content: center;
-
-
-
-&#x20;   overflow: hidden;
-
-
-
-}
-
-
-
-.visual-circle {
-
-
-
-&#x20;   width: 220px;
-
-
-
-&#x20;   height: 220px;
-
-
-
-&#x20;   border-radius: 50%;
-
-
-
-&#x20;   border: 1px solid rgba(84,223,255,.5);
-
-
-
-&#x20;   display: flex;
-
-
-
-&#x20;   align-items: center;
-
-
-
-&#x20;   justify-content: center;
-
-
-
-&#x20;   box-shadow: 0 0 100px rgba(84,223,255,.2);
-
-
-
-}
-
-
-
-.visual-circle-inner {
-
-
-
-&#x20;   width: 150px;
-
-
-
-&#x20;   height: 150px;
-
-
-
-&#x20;   border-radius: 50%;
-
-
-
-&#x20;   background: linear-gradient(
-
-&#x20;       135deg,
-
-&#x20;       #6b8cff,
-
-&#x20;       #54dfff
-
-&#x20;   );
-
-
-
-&#x20;   box-shadow: 0 0 80px rgba(84,223,255,.5);
-
-
-
-}
-
-
-
-.orbit {
-
-
-
-&#x20;   position: absolute;
-
-
-
-&#x20;   width: 330px;
-
-
-
-&#x20;   height: 330px;
-
-
-
-&#x20;   border: 1px dashed rgba(255,255,255,.2);
-
-
-
-&#x20;   border-radius: 50%;
-
-
-
-}
-
-
-
-.orbit-dot {
-
-
-
-&#x20;   position: absolute;
-
-
-
-&#x20;   top: 0;
-
-
-
-&#x20;   left: 50%;
-
-
-
-&#x20;   width: 15px;
-
-
-
-&#x20;   height: 15px;
-
-
-
-&#x20;   background: var(--cyan);
-
-
-
-&#x20;   border-radius: 50%;
-
-
-
-&#x20;   box-shadow: 0 0 20px var(--cyan);
-
-
-
-}
-
-
-
-
-
-/\* ===================================
-
-&#x20;  CTA
-
-=================================== \*/
-
-
-
-.cta {
-
-
-
-&#x20;   text-align: center;
-
-
-
-&#x20;   background: linear-gradient(
-
-&#x20;       120deg,
-
-&#x20;       #17284b,
-
-&#x20;       #171a38
-
-&#x20;   );
-
-
-
-&#x20;   border: 1px solid rgba(107,140,255,.3);
-
-
-
-&#x20;   border-radius: 20px;
-
-
-
-&#x20;   padding: 90px 25px;
-
-
-
-&#x20;   position: relative;
-
-
-
-&#x20;   overflow: hidden;
-
-
-
-}
-
-
-
-.cta h2 {
-
-
-
-&#x20;   font-family: 'Space Grotesk';
-
-
-
-&#x20;   font-size: clamp(35px, 5vw, 60px);
-
-
-
-&#x20;   letter-spacing: -2px;
-
-
-
-}
-
-
-
-.cta p {
-
-
-
-&#x20;   color: #aebbd4;
-
-
-
-&#x20;   margin: 20px auto 30px;
-
-
-
-&#x20;   max-width: 500px;
-
-
-
-&#x20;   line-height: 1.8;
-
-
-
-&#x20;   font-size: 14px;
-
-
-
-}
-
-
-
-
-
-/\* ===================================
-
-&#x20;  FOOTER
-
-=================================== \*/
-
-
-
-footer {
-
-
-
-&#x20;   padding: 45px 0;
-
-
-
-&#x20;   border-top: 1px solid var(--border);
-
-
-
-&#x20;   margin-top: 120px;
-
-
-
-&#x20;   color: var(--muted);
-
-
-
-&#x20;   font-size: 12px;
-
-
-
-}
-
-
-
-.footer-inner {
-
-
-
-&#x20;   display: flex;
-
-
-
-&#x20;   justify-content: space-between;
-
-
-
-}
-
-
-
-
-
-/\* ===================================
-
-&#x20;  SCROLL ANIMATION INITIAL STATES
-
-=================================== \*/
-
-
-
-.reveal {
-
-
-
-&#x20;   opacity: 0;
-
-
-
-&#x20;   transform: translateY(50px);
-
-
-
-}
-
-
-
-.reveal-left {
-
-
-
-&#x20;   opacity: 0;
-
-
-
-&#x20;   transform: translateX(-60px);
-
-
-
-}
-
-
-
-.reveal-right {
-
-
-
-&#x20;   opacity: 0;
-
-
-
-&#x20;   transform: translateX(60px);
-
-
-
-}
-
-
-
-
-
-/\* ===================================
-
-&#x20;  RESPONSIVE
-
-=================================== \*/
-
-
-
-@media(max-width: 850px) {
-
-
-
-&#x20;   .nav-links {
-
-&#x20;       display: none;
-
-&#x20;   }
-
-
-
-&#x20;   .dashboard-body {
-
-&#x20;       grid-template-columns: 1fr 1fr;
-
-&#x20;   }
-
-
-
-&#x20;   .stat-card:last-of-type {
-
-&#x20;       display: none;
-
-&#x20;   }
-
-
-
-&#x20;   .chart-card {
-
-&#x20;       grid-column: span 2;
-
-&#x20;   }
-
-
-
-&#x20;   .floating-card {
-
-&#x20;       display: none;
-
-&#x20;   }
-
-
-
-&#x20;   .features-grid {
-
-&#x20;       grid-template-columns: 1fr 1fr;
-
-&#x20;   }
-
-
-
-&#x20;   .product-section {
-
-&#x20;       grid-template-columns: 1fr;
-
-&#x20;       gap: 45px;
-
-&#x20;   }
-
-
-
-&#x20;   .brand-list {
-
-&#x20;       gap: 30px;
-
-&#x20;   }
-
-
-
-}
-
-
-
-@media(max-width: 550px) {
-
-
-
-&#x20;   .hero {
-
-&#x20;       min-height: 720px;
-
-&#x20;   }
-
-
-
-&#x20;   .hero h1 {
-
-&#x20;       letter-spacing: -3px;
-
-&#x20;   }
-
-
-
-&#x20;   .dashboard-wrapper {
-
-&#x20;       margin-top: 65px;
-
-&#x20;   }
-
-
-
-&#x20;   .dashboard {
-
-&#x20;       padding: 12px;
-
-&#x20;   }
-
-
-
-&#x20;   .stat-number {
-
-&#x20;       font-size: 21px;
-
-&#x20;   }
-
-
-
-&#x20;   .features-grid {
-
-&#x20;       grid-template-columns: 1fr;
-
-&#x20;   }
-
-
-
-&#x20;   .hero-buttons {
-
-&#x20;       flex-direction: column;
-
-&#x20;   }
-
-
-
-&#x20;   .brand-list {
-
-&#x20;       font-size: 17px;
-
-&#x20;   }
-
-
-
-&#x20;   .footer-inner {
-
-&#x20;       flex-direction: column;
-
-&#x20;       gap: 15px;
-
-&#x20;   }
-
-
-
-}
-
-
 
+</style>
 
 </head>
 
 
 <body>
 
-
-<div class="background-glow"></div>
-
-<div class="grid-background"></div>
+<div class="app">
 
 
-<!-- ===================================
+<!-- =====================================
+     TOP BAR
+===================================== -->
 
-&#x20;    NAVIGATION
+<header class="topbar">
 
+    <div class="brand">
 
-<header class="container">
+        <div class="brand-icon">F</div>
 
-<nav class="navbar">
-
-    <a href="#" class="logo">
-        NEXORA<span>.</span>
-    </a>
-
-    <div class="nav-links">
-
-        <a href="#features">Features</a>
-
-        <a href="#product">Product</a>
-
-        <a href="#showcase">Showcase</a>
-
-        <a href="#pricing">Pricing</a>
+        FOOTAGE <span>STUDIO</span>
 
     </div>
 
-    <div class="nav-actions">
+    <div class="top-actions">
 
-        <a href="#" class="login">Log in</a>
-
-        <a href="#pricing" class="nav-button">
-            Get Started ↗
-        </a>
+        <div class="status">RENDER ENGINE READY</div>
 
     </div>
-
-</nav>
 
 </header>
 
 
+<!-- =====================================
+     WORKSPACE
+===================================== -->
 
-<!-- ===================================
-
-&#x20;    HERO SECTION
+<main class="workspace">
 
 
-<section class="hero container">
+<!-- LEFT PANEL -->
 
-    <div class="announcement hero-anim">
+<aside class="left-panel">
 
-        <span>✦</span>
+    <div class="panel-heading">
+        AI ANIMATION GENERATOR
+    </div>
 
-        THE FUTURE OF PRODUCTIVITY IS HERE
+    <label class="label">
+        Describe your animation
+    </label>
 
-        <span>→</span>
+    <textarea
+        id="prompt"
+        class="prompt-box"
+        placeholder="Example: A yellow car driving through a beautiful modern city. Clouds move slowly while buildings pass in the background..."
+    ></textarea>
+
+
+    <button class="generate-btn" id="generateBtn">
+
+        ✦ GENERATE ANIMATION
+
+    </button>
+
+
+    <div class="divider"></div>
+
+
+    <div class="panel-heading">
+        QUICK PROMPTS
+    </div>
+
+
+    <div class="presets">
+
+        <button class="preset"
+        data-prompt="A funny cartoon character dancing with exaggerated arm movements and hip shaking on a colorful stage.">
+            Funny Dance
+        </button>
+
+        <button class="preset"
+        data-prompt="A yellow car driving along a road through a modern city with moving buildings and clouds.">
+            City Drive
+        </button>
+
+        <button class="preset"
+        data-prompt="A colorful bird flying above green mountains while clouds slowly move across the sky.">
+            Flying Bird
+        </button>
+
+        <button class="preset"
+        data-prompt="A beautiful sunrise over a peaceful village with birds flying and clouds drifting.">
+            Sunrise
+        </button>
+
+        <button class="preset"
+        data-prompt="A cartoon person walking through a rainy street with an umbrella.">
+            Rainy Walk
+        </button>
+
+        <button class="preset"
+        data-prompt="A cute rocket launching into space with stars and planets moving in the background.">
+            Space Rocket
+        </button>
 
     </div>
 
 
-    <h1 class="hero-title">
+    <div class="divider"></div>
 
-        Build better.<br>
 
-        <span class="gradient-text">
-            Move faster.
+    <div class="panel-heading">
+        COMPOSITION
+    </div>
+
+
+    <div class="setting">
+
+        <label class="label">Duration</label>
+
+        <select id="duration">
+            <option value="10">10 Seconds</option>
+        </select>
+
+    </div>
+
+
+    <div class="setting">
+
+        <label class="label">Frame Rate</label>
+
+        <select id="fps">
+            <option value="30">30 FPS</option>
+        </select>
+
+    </div>
+
+
+    <div class="setting">
+
+        <label class="label">Resolution</label>
+
+        <select>
+            <option>1920 × 1080</option>
+        </select>
+
+    </div>
+
+</aside>
+
+
+
+<!-- CENTER VIEWPORT -->
+
+<section class="viewport">
+
+    <div class="viewport-toolbar">
+
+        <span>ANIMATION PREVIEW</span>
+
+        <span class="resolution">
+            1920 × 1080 / 16:9
         </span>
 
-    </h1>
-
-
-    <p class="hero-description hero-anim">
-
-        One powerful platform to manage your workflow,
-        organize your team and transform your ideas
-        into extraordinary results.
-
-    </p>
-
-
-    <div class="hero-buttons hero-anim">
-
-        <a href="#pricing" class="primary-button">
-            Start Building →
-        </a>
-
-        <a href="#product" class="secondary-button">
-            Explore Platform
-        </a>
-
     </div>
 
 
+    <div class="canvas-area">
 
-    <!-- DASHBOARD -->
+        <div class="canvas-wrapper">
 
-    <div class="dashboard-wrapper">
-
-        <div class="floating-card floating-one">
-
-            Active Projects
-
-            <div class="float-number">
-                24.8K
-            </div>
-
-        </div>
-
-
-        <div class="dashboard">
-
-            <div class="dashboard-top">
-
-                <div class="dashboard-title">
-                    Performance Overview
-                </div>
-
-                <div class="dashboard-status">
-                    ● All systems operational
-                </div>
-
-            </div>
-
-
-            <div class="dashboard-body">
-
-
-                <div class="stat-card">
-
-                    <div class="stat-label">
-                        Total Revenue
-                    </div>
-
-                    <div class="stat-number counter" data-target="84250">
-                        0
-                    </div>
-
-                    <div class="stat-change">
-                        ↑ 18.4%
-                    </div>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-label">
-                        Active Users
-                    </div>
-
-                    <div class="stat-number counter" data-target="12840">
-                        0
-                    </div>
-
-                    <div class="stat-change">
-                        ↑ 12.8%
-                    </div>
-
-                </div>
-
-
-                <div class="stat-card">
-
-                    <div class="stat-label">
-                        Conversion Rate
-                    </div>
-
-                    <div class="stat-number counter" data-target="94">
-                        0
-                    </div>
-
-                    <div class="stat-change">
-                        ↑ 8.2%
-                    </div>
-
-                </div>
-
-
-                <div class="chart-card">
-
-                    <div class="chart-title">
-                        Growth Analytics
-                    </div>
-
-                    <div class="chart">
-
-                        <div class="bar" data-height="35"></div>
-
-                        <div class="bar" data-height="55"></div>
-
-                        <div class="bar" data-height="42"></div>
-
-                        <div class="bar" data-height="75"></div>
-
-                        <div class="bar" data-height="60"></div>
-
-                        <div class="bar" data-height="90"></div>
-
-                        <div class="bar" data-height="70"></div>
-
-                        <div class="bar" data-height="100"></div>
-
-                        <div class="bar" data-height="85"></div>
-
-                        <div class="bar" data-height="95"></div>
-
-                        <div class="bar" data-height="100"></div>
-
-                    </div>
-
-                </div>
-
-
-            </div>
-
-        </div>
-
-
-        <div class="floating-card floating-two">
-
-            Monthly Growth
-
-            <div class="float-number">
-                +32.6%
-            </div>
+            <canvas
+                id="animationCanvas"
+                width="1920"
+                height="1080">
+            </canvas>
 
         </div>
 
@@ -2640,1076 +1020,1521 @@ footer {
 
 
 
-<!-- ===================================
+<!-- RIGHT PANEL -->
 
-&#x20;    TRUST SECTION
+<aside class="right-panel">
+
+    <div class="panel-heading">
+        PROPERTIES
+    </div>
 
 
-<section class="trust-section container">
+    <div class="property-group">
 
-    <p>POWERING THE NEXT GENERATION OF TEAMS</p>
+        <div class="property-title">
+            Selected Scene
+        </div>
 
-    <div class="brand-list">
+        <div class="property-row">
 
-        <span>vertex</span>
+            <label>Scene Type</label>
 
-        <span>◈ orbit</span>
+            <select id="sceneType">
 
-        <span>◉ pulse</span>
+                <option value="generic">Abstract</option>
+                <option value="dance">Dance</option>
+                <option value="car">City Drive</option>
+                <option value="bird">Flying Bird</option>
+                <option value="sunrise">Sunrise</option>
+                <option value="walk">Walking</option>
+                <option value="rocket">Space Rocket</option>
 
-        <span>◈ cloudly</span>
+            </select>
 
-        <span>nimbus</span>
+        </div>
+
+
+        <div class="property-row">
+
+            <label>Animation Speed</label>
+
+            <input
+                type="range"
+                id="speed"
+                min="0.3"
+                max="2.5"
+                step="0.1"
+                value="1">
+
+        </div>
+
+
+        <div class="property-row">
+
+            <label>Background Colour</label>
+
+            <input
+                type="color"
+                id="bgColor"
+                value="#87bce8">
+
+        </div>
 
     </div>
 
-</section>
+
+    <div class="divider"></div>
+
+
+    <div class="property-group">
+
+        <div class="property-title">
+            Animation Information
+        </div>
+
+        <div class="info-box" id="sceneInfo">
+
+            No animation generated yet.
+
+            Enter a prompt and click Generate Animation.
+
+        </div>
+
+    </div>
+
+
+</aside>
+
+</main>
 
 
 
-<!-- ===================================
+<!-- =====================================
+     TIMELINE
+===================================== -->
 
-&#x20;    FEATURES
+<footer class="timeline">
 
 
-<section class="section-padding container" id="features">
+    <div class="timeline-top">
 
+        <div class="playback">
 
-    <div class="section-heading reveal">
+            <button class="control-btn" id="restartBtn">
+                ↺
+            </button>
 
-        <span>POWERFUL FEATURES</span>
+            <button class="control-btn" id="playBtn">
+                ▶
+            </button>
 
-        <h2>
-            Everything you need.<br>
+            <button class="control-btn" id="pauseBtn">
+                ||
+            </button>
 
-            <span class="gradient-text">
-                Nothing you don't.
+            <span class="timecode" id="timecode">
+                00:00:00
             </span>
 
-        </h2>
+        </div>
 
-        <p>
-            A complete ecosystem designed to simplify
-            complex workflows and help your team
-            accomplish more.
-        </p>
+
+        <button class="export-btn" id="exportBtn">
+            EXPORT VIDEO
+        </button>
 
     </div>
 
 
+    <div class="track-area">
 
-    <div class="features-grid">
+        <div class="ruler">
 
-
-        <div class="feature-card reveal">
-
-            <div class="feature-icon">✦</div>
-
-            <h3>Smart Automation</h3>
-
-            <p>
-                Automate repetitive tasks and focus
-                on the work that actually matters.
-            </p>
+            <span>00s</span>
+            <span>02s</span>
+            <span>04s</span>
+            <span>06s</span>
+            <span>08s</span>
+            <span>10s</span>
 
         </div>
 
-
-        <div class="feature-card reveal">
-
-            <div class="feature-icon">◈</div>
-
-            <h3>Real-time Analytics</h3>
-
-            <p>
-                Understand your performance with
-                intelligent analytics and insights.
-            </p>
-
-        </div>
-
-
-        <div class="feature-card reveal">
-
-            <div class="feature-icon">⌘</div>
-
-            <h3>Team Collaboration</h3>
-
-            <p>
-                Bring your entire team together
-                with seamless collaboration tools.
-            </p>
-
-        </div>
-
-
-        <div class="feature-card reveal">
-
-            <div class="feature-icon">◎</div>
-
-            <h3>Cloud Integration</h3>
-
-            <p>
-                Access your projects from anywhere
-                with secure cloud synchronization.
-            </p>
-
-        </div>
-
-
-        <div class="feature-card reveal">
-
-            <div class="feature-icon">↗</div>
-
-            <h3>Advanced Reporting</h3>
-
-            <p>
-                Turn complex information into
-                actionable business decisions.
-            </p>
-
-        </div>
-
-
-        <div class="feature-card reveal">
-
-            <div class="feature-icon">⬡</div>
-
-            <h3>Enterprise Security</h3>
-
-            <p>
-                Protect your information with
-                advanced security architecture.
-            </p>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-
-
-<!-- ===================================
-
-&#x20;    PRODUCT SHOWCASE
-
-
-<section class="section-padding container" id="product">
-
-    <div class="product-section">
-
-
-        <div class="product-content reveal-left">
-
-            <span>BUILT FOR PERFORMANCE</span>
-
-            <h2>
-
-                Your workflow.<br>
-
-                <span class="gradient-text">
-                    Reimagined.
-                </span>
-
-            </h2>
-
-            <p>
-
-                Experience a smarter way to manage
-                your operations. Everything is
-                connected, beautifully organized
-                and designed to help you move faster.
-
-            </p>
-
-
-            <div class="product-points">
-
-                <div>Intelligent workflow management</div>
-
-                <div>Real-time collaboration</div>
-
-                <div>Advanced performance tracking</div>
-
-                <div>Flexible customization</div>
-
-            </div>
-
-        </div>
-
-
-
-        <div class="product-visual reveal-right">
-
-            <div class="orbit">
-
-                <div class="orbit-dot"></div>
-
-            </div>
-
-            <div class="visual-circle">
-
-                <div class="visual-circle-inner"></div>
-
-            </div>
-
-        </div>
-
-
-    </div>
-
-</section>
-
-
-
-<!-- ===================================
-
-&#x20;    CTA
-
-
-<section class="section-padding container" id="pricing">
-
-    <div class="cta reveal" id="showcase">
-
-        <h2>
-
-            Ready to build<br>
-
-            <span class="gradient-text">
-                something amazing?
-            </span>
-
-        </h2>
-
-        <p>
-
-            Take your workflow to the next level.
-            Start creating better experiences today.
-
-        </p>
-
-        <a href="#features" class="primary-button">
-
-            Get Started Today →
-
-        </a>
-
-    </div>
-
-</section>
-
-
-
-<!-- ===================================
-
-&#x20;    FOOTER
-
-
-<footer>
-
-    <div class="container footer-inner">
-
-        <div>
-            © 2026 NEXORA. All rights reserved.
-        </div>
-
-        <div>
-            Designed for the future.
-        </div>
+        <div class="track"></div>
+
+        <div class="playhead" id="playhead"></div>
+
+        <input
+            type="range"
+            min="0"
+            max="10"
+            step="0.01"
+            value="0"
+            class="scrubber"
+            id="scrubber">
 
     </div>
 
 </footer>
 
+</div>
 
-
-<!-- ===================================
-
-&#x20;    GSAP ANIMATION ENGINE
 
 
 <script>
 
+/* =====================================
+   FOOTAGE STUDIO ENGINE
+===================================== */
 
+const canvas = document.getElementById("animationCanvas");
 
-gsap.registerPlugin(ScrollTrigger);
+const ctx = canvas.getContext("2d");
 
+const W = 1920;
+const H = 1080;
 
+const DURATION = 10;
 
+let currentTime = 0;
 
+let playing = false;
 
-// ------------------------------------
+let speed = 1;
 
-// INITIALIZATION
+let animation = {
 
-// ------------------------------------
+    type: "generic",
 
+    background: "#87bce8",
 
+    prompt: "",
 
-gsap.set(".hero-title", {
+    objects: []
 
+};
 
+let lastTimestamp = 0;
 
-&#x20;   opacity: 0,
+let recorder = null;
 
+let mediaChunks = [];
 
+let exportRunning = false;
 
-&#x20;   y: 80
 
+/* =====================================
+   UTILITIES
+===================================== */
 
+function clamp(v, min, max) {
 
-});
-
-
-
-gsap.set(".hero-anim", {
-
-
-
-&#x20;   opacity: 0,
-
-
-
-&#x20;   y: 35
-
-
-
-});
-
-
-
-gsap.set(".dashboard-wrapper", {
-
-
-
-&#x20;   opacity: 0,
-
-
-
-&#x20;   y: 100,
-
-
-
-&#x20;   rotateX: 15
-
-
-
-});
-
-
-
-
-
-// ------------------------------------
-
-// HERO INTRO TIMELINE
-
-// ------------------------------------
-
-
-
-const intro = gsap.timeline({
-
-
-
-&#x20;   defaults: {
-
-
-
-&#x20;       ease: "power3.out"
-
-
-
-&#x20;   }
-
-
-
-});
-
-
-
-
-
-intro.to(".navbar", {
-
-
-
-&#x20;   opacity: 1,
-
-
-
-&#x20;   y: 0,
-
-
-
-&#x20;   duration: 1
-
-
-
-});
-
-
-
-
-
-intro.to(".hero-title", {
-
-
-
-&#x20;   opacity: 1,
-
-
-
-&#x20;   y: 0,
-
-
-
-&#x20;   duration: 1.2
-
-
-
-}, "-=0.5");
-
-
-
-
-
-intro.to(".hero-anim", {
-
-
-
-&#x20;   opacity: 1,
-
-
-
-&#x20;   y: 0,
-
-
-
-&#x20;   duration: 0.9,
-
-
-
-&#x20;   stagger: 0.2
-
-
-
-}, "-=0.8");
-
-
-
-
-
-intro.to(".dashboard-wrapper", {
-
-
-
-&#x20;   opacity: 1,
-
-
-
-&#x20;   y: 0,
-
-
-
-&#x20;   rotateX: 0,
-
-
-
-&#x20;   duration: 1.4
-
-
-
-}, "-=0.5");
-
-
-
-
-
-
-
-// ------------------------------------
-
-// FLOATING DASHBOARD
-
-// ------------------------------------
-
-
-
-gsap.to(".floating-one", {
-
-
-
-&#x20;   y: -18,
-
-
-
-&#x20;   duration: 2.5,
-
-
-
-&#x20;   repeat: -1,
-
-
-
-&#x20;   yoyo: true,
-
-
-
-&#x20;   ease: "sine.inOut"
-
-
-
-});
-
-
-
-
-
-gsap.to(".floating-two", {
-
-
-
-&#x20;   y: 18,
-
-
-
-&#x20;   duration: 3,
-
-
-
-&#x20;   repeat: -1,
-
-
-
-&#x20;   yoyo: true,
-
-
-
-&#x20;   ease: "sine.inOut"
-
-
-
-});
-
-
-
-
-
-
-
-// ------------------------------------
-
-// DASHBOARD CHART
-
-// ------------------------------------
-
-
-
-gsap.to(".bar", {
-
-
-
-&#x20;   height: (i, el) => {
-
-
-
-&#x20;       return el.dataset.height + "%";
-
-
-
-&#x20;   },
-
-
-
-&#x20;   duration: 1.5,
-
-
-
-&#x20;   stagger: 0.1,
-
-
-
-&#x20;   ease: "power3.out",
-
-
-
-&#x20;   delay: 1.8
-
-
-
-});
-
-
-
-
-
-
-
-// ------------------------------------
-
-// COUNTERS
-
-// ------------------------------------
-
-
-
-document.querySelectorAll(".counter").forEach(counter => {
-
-
-
-&#x20;   const target = Number(counter.dataset.target);
-
-
-
-&#x20;   const obj = { value: 0 };
-
-
-
-&#x20;   gsap.to(obj, {
-
-
-
-&#x20;       value: target,
-
-
-
-&#x20;       duration: 2,
-
-
-
-&#x20;       delay: 1.8,
-
-
-
-&#x20;       ease: "power2.out",
-
-
-
-&#x20;       onUpdate: () => {
-
-
-
-&#x20;           counter.textContent =
-
-
-
-&#x20;               Math.floor(obj.value).toLocaleString("en-US");
-
-
-
-&#x20;       }
-
-
-
-&#x20;   });
-
-
-
-});
-
-
-
-
-
-
-
-// ------------------------------------
-
-// REVEAL ANIMATIONS
-
-// ------------------------------------
-
-
-
-gsap.utils.toArray(".reveal").forEach(element => {
-
-
-
-&#x20;   gsap.to(element, {
-
-
-
-&#x20;       opacity: 1,
-
-
-
-&#x20;       y: 0,
-
-
-
-&#x20;       duration: 1,
-
-
-
-&#x20;       ease: "power3.out",
-
-
-
-&#x20;       scrollTrigger: {
-
-
-
-&#x20;           trigger: element,
-
-
-
-&#x20;           start: "top 85%",
-
-
-
-&#x20;           toggleActions: "play none none reverse"
-
-
-
-&#x20;       }
-
-
-
-&#x20;   });
-
-
-
-});
-
-
-
-
-
-
-
-gsap.utils.toArray(".reveal-left").forEach(element => {
-
-
-
-&#x20;   gsap.to(element, {
-
-
-
-&#x20;       opacity: 1,
-
-
-
-&#x20;       x: 0,
-
-
-
-&#x20;       duration: 1.2,
-
-
-
-&#x20;       ease: "power3.out",
-
-
-
-&#x20;       scrollTrigger: {
-
-
-
-&#x20;           trigger: element,
-
-
-
-&#x20;           start: "top 80%"
-
-
-
-&#x20;       }
-
-
-
-&#x20;   });
-
-
-
-});
-
-
-
-
-
-
-
-gsap.utils.toArray(".reveal-right").forEach(element => {
-
-
-
-&#x20;   gsap.to(element, {
-
-
-
-&#x20;       opacity: 1,
-
-
-
-&#x20;       x: 0,
-
-
-
-&#x20;       duration: 1.2,
-
-
-
-&#x20;       ease: "power3.out",
-
-
-
-&#x20;       scrollTrigger: {
-
-
-
-&#x20;           trigger: element,
-
-
-
-&#x20;           start: "top 80%"
-
-
-
-&#x20;       }
-
-
-
-&#x20;   });
-
-
-
-});
-
-
-
-
-
-
-
-// ------------------------------------
-
-// FEATURE CARD STAGGER
-
-// ------------------------------------
-
-
-
-gsap.from(".feature-card", {
-
-
-
-&#x20;   y: 70,
-
-
-
-&#x20;   opacity: 0,
-
-
-
-&#x20;   duration: 0.8,
-
-
-
-&#x20;   stagger: 0.15,
-
-
-
-&#x20;   ease: "power3.out",
-
-
-
-&#x20;   scrollTrigger: {
-
-
-
-&#x20;       trigger: ".features-grid",
-
-
-
-&#x20;       start: "top 80%"
-
-
-
-&#x20;   }
-
-
-
-});
-
-
-
-
-
-
-
-// ------------------------------------
-
-// ORBIT ANIMATION
-
-// ------------------------------------
-
-
-
-gsap.to(".orbit", {
-
-
-
-&#x20;   rotation: 360,
-
-
-
-&#x20;   duration: 18,
-
-
-
-&#x20;   repeat: -1,
-
-
-
-&#x20;   ease: "none"
-
-
-
-});
-
-
-
-
-
-
-
-// ------------------------------------
-
-// PRODUCT PARALLAX
-
-// ------------------------------------
-
-
-
-gsap.to(".visual-circle-inner", {
-
-
-
-&#x20;   scale: 1.2,
-
-
-
-&#x20;   repeat: -1,
-
-
-
-&#x20;   yoyo: true,
-
-
-
-&#x20;   duration: 2.5,
-
-
-
-&#x20;   ease: "sine.inOut"
-
-
-
-});
-
-
-
-
-
-
-
-// ------------------------------------
-
-// BUTTON HOVER
-
-// ------------------------------------
-
-
-
-document.querySelectorAll(".primary-button, .nav-button").forEach(button => {
-
-
-
-&#x20;   button.addEventListener("mouseenter", () => {
-
-
-
-&#x20;       gsap.to(button, {
-
-
-
-&#x20;           scale: 1.05,
-
-
-
-&#x20;           duration: 0.25,
-
-
-
-&#x20;           ease: "power2.out"
-
-
-
-&#x20;       });
-
-
-
-&#x20;   });
-
-
-
-
-
-&#x20;   button.addEventListener("mouseleave", () => {
-
-
-
-&#x20;       gsap.to(button, {
-
-
-
-&#x20;           scale: 1,
-
-
-
-&#x20;           duration: 0.25
-
-
-
-&#x20;       });
-
-
-
-&#x20;   });
-
-
-
-});
-
-
-
-
-
-
-
-// ------------------------------------
-
-// REDUCED MOTION SUPPORT
-
-// ------------------------------------
-
-
-
-if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-
-
-
-&#x20;   gsap.globalTimeline.timeScale(3);
-
-
+    return Math.max(min, Math.min(max, v));
 
 }
 
 
+function ease(t) {
 
+    t = clamp(t, 0, 1);
+
+    return t * t * (3 - 2 * t);
+
+}
+
+
+function smooth(t) {
+
+    return Math.sin(t);
+
+}
+
+
+function ellipse(x, y, rx, ry, color) {
+
+    ctx.fillStyle = color;
+
+    ctx.beginPath();
+
+    ctx.ellipse(x, y, rx, ry, 0, 0, Math.PI * 2);
+
+    ctx.fill();
+
+}
+
+
+function rect(x, y, w, h, color) {
+
+    ctx.fillStyle = color;
+
+    ctx.fillRect(x, y, w, h);
+
+}
+
+
+function line(x1, y1, x2, y2, color, width) {
+
+    ctx.strokeStyle = color;
+
+    ctx.lineWidth = width;
+
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+
+    ctx.moveTo(x1, y1);
+
+    ctx.lineTo(x2, y2);
+
+    ctx.stroke();
+
+}
+
+
+/* =====================================
+   SCENE BACKGROUND
+===================================== */
+
+function drawBackground(t) {
+
+    const bg = animation.background;
+
+    const gradient = ctx.createLinearGradient(0, 0, 0, H);
+
+    gradient.addColorStop(0, bg);
+
+    gradient.addColorStop(1, "#e0eaf5");
+
+    ctx.fillStyle = gradient;
+
+    ctx.fillRect(0, 0, W, H);
+
+}
+
+
+/* =====================================
+   SUN
+===================================== */
+
+function drawSun(x, y, r, t) {
+
+    ctx.save();
+
+    ctx.shadowBlur = 35;
+
+    ctx.shadowColor = "#fff2a1";
+
+    ellipse(x, y, r, r, "#ffdc72");
+
+    ctx.restore();
+
+}
+
+
+/* =====================================
+   CLOUD
+===================================== */
+
+function drawCloud(x, y, scale = 1) {
+
+    ctx.save();
+
+    ctx.translate(x, y);
+
+    ctx.scale(scale, scale);
+
+    const color = "#ffffff";
+
+    ellipse(0, 0, 75, 35, color);
+
+    ellipse(-45, 5, 45, 30, color);
+
+    ellipse(40, -15, 48, 42, color);
+
+    ellipse(75, 5, 35, 25, color);
+
+    ctx.restore();
+
+}
+
+
+/* =====================================
+   MOUNTAINS
+===================================== */
+
+function drawMountains() {
+
+    ctx.fillStyle = "#688e9a";
+
+    ctx.beginPath();
+
+    ctx.moveTo(0, 700);
+
+    ctx.lineTo(350, 350);
+
+    ctx.lineTo(650, 700);
+
+    ctx.lineTo(1000, 320);
+
+    ctx.lineTo(1450, 720);
+
+    ctx.lineTo(1750, 400);
+
+    ctx.lineTo(1920, 680);
+
+    ctx.lineTo(1920, 1080);
+
+    ctx.lineTo(0, 1080);
+
+    ctx.fill();
+
+    ctx.fillStyle = "#8caeaa";
+
+    ctx.beginPath();
+
+    ctx.moveTo(0, 850);
+
+    ctx.lineTo(500, 580);
+
+    ctx.lineTo(850, 850);
+
+    ctx.lineTo(1200, 570);
+
+    ctx.lineTo(1600, 850);
+
+    ctx.lineTo(1920, 650);
+
+    ctx.lineTo(1920, 1080);
+
+    ctx.lineTo(0, 1080);
+
+    ctx.fill();
+
+}
+
+
+/* =====================================
+   DANCING CHARACTER
+===================================== */
+
+function drawDancer(t) {
+
+    const cx = 960;
+
+    const floorY = 850;
+
+    const bounce = Math.abs(Math.sin(t * 4)) * 70;
+
+    const swing = Math.sin(t * 4);
+
+    const hip = Math.sin(t * 6) * 25;
+
+    const cy = floorY - 250 - bounce;
+
+    ctx.save();
+
+    ctx.translate(cx, cy);
+
+    ctx.scale(1.4, 1.4);
+
+
+    // SHADOW
+
+    ellipse(
+        0,
+        260 + bounce * 0.4,
+        100 + bounce * 0.1,
+        18,
+        "rgba(0,0,0,0.2)"
+    );
+
+
+    // LEGS
+
+    const lx = -35 + swing * 25;
+
+    const rx = 35 - swing * 25;
+
+    line(-20, 60, lx, 130, "#26334b", 28);
+
+    line(lx, 130, lx + swing * 20, 210, "#26334b", 23);
+
+    line(20, 60, rx, 130, "#26334b", 28);
+
+    line(rx, 130, rx - swing * 20, 210, "#26334b", 23);
+
+
+    // SHOES
+
+    ellipse(lx + swing * 20 + 15, 210, 35, 15, "#f6ca4c");
+
+    ellipse(rx - swing * 20 + 15, 210, 35, 15, "#f6ca4c");
+
+
+    // BODY
+
+    ctx.save();
+
+    ctx.translate(0, hip);
+
+    ctx.rotate(Math.sin(t * 3) * 0.12);
+
+    ctx.fillStyle = "#ff6b86";
+
+    ctx.beginPath();
+
+    ctx.roundRect(-60, -85, 120, 150, 25);
+
+    ctx.fill();
+
+
+    // BUTTONS
+
+    ellipse(-20, -30, 7, 7, "#ffe36b");
+
+    ellipse(20, -30, 7, 7, "#ffe36b");
+
+
+    // ARMS
+
+    const armY = Math.sin(t * 5) * 65;
+
+    line(-50, -60, -110, -120 + armY, "#ff6b86", 28);
+
+    line(-110, -120 + armY, -145, -170 + armY, "#f0b18b", 19);
+
+    ellipse(-145, -170 + armY, 15, 15, "#f0b18b");
+
+
+    line(50, -60, 110, -120 - armY, "#ff6b86", 28);
+
+    line(110, -120 - armY, 145, -170 - armY, "#f0b18b", 19);
+
+    ellipse(145, -170 - armY, 15, 15, "#f0b18b");
+
+
+    ctx.restore();
+
+
+    // HEAD
+
+    ctx.save();
+
+    ctx.translate(0, -130);
+
+    ctx.rotate(Math.sin(t * 5) * 0.18);
+
+
+    // HAIR
+
+    ellipse(0, -10, 63, 60, "#30243b");
+
+
+    // FACE
+
+    ellipse(0, 0, 52, 60, "#f0b18b");
+
+
+    // EYES
+
+    ellipse(-19, -8, 5, 7, "#27232c");
+
+    ellipse(19, -8, 5, 7, "#27232c");
+
+
+    // SMILE
+
+    ctx.strokeStyle = "#783d42";
+
+    ctx.lineWidth = 5;
+
+    ctx.beginPath();
+
+    ctx.arc(0, 10, 19, 0.1, Math.PI - 0.1);
+
+    ctx.stroke();
+
+
+    // CHEEKS
+
+    ellipse(-32, 15, 8, 5, "#ed9292");
+
+    ellipse(32, 15, 8, 5, "#ed9292");
+
+
+    ctx.restore();
+
+    ctx.restore();
+
+}
+
+
+/* =====================================
+   CAR ANIMATION
+===================================== */
+
+function drawCar(t) {
+
+    const x = -250 + (t / 10) * 2200;
+
+    const y = 750;
+
+    ctx.save();
+
+    ctx.translate(x, y);
+
+
+    // CAR BODY
+
+    ctx.fillStyle = "#ffcb45";
+
+    ctx.beginPath();
+
+    ctx.roundRect(0, 0, 280, 95, 25);
+
+    ctx.fill();
+
+
+    // ROOF
+
+    ctx.fillStyle = "#f5b83d";
+
+    ctx.beginPath();
+
+    ctx.moveTo(55, 0);
+
+    ctx.lineTo(100, -80);
+
+    ctx.lineTo(220, -80);
+
+    ctx.lineTo(255, 0);
+
+    ctx.fill();
+
+
+    // WINDOWS
+
+    ctx.fillStyle = "#a8dcef";
+
+    ctx.fillRect(110, -65, 90, 55);
+
+
+    // WHEELS
+
+    ellipse(65, 95, 35, 35, "#242b38");
+
+    ellipse(225, 95, 35, 35, "#242b38");
+
+    ellipse(65, 95, 15, 15, "#aab6c5");
+
+    ellipse(225, 95, 15, 15, "#aab6c5");
+
+
+    ctx.restore();
+
+}
+
+
+/* =====================================
+   BIRD
+===================================== */
+
+function drawBird(t) {
+
+    const x = 250 + (t / 10) * 1400;
+
+    const y = 450 + Math.sin(t * 2) * 80;
+
+    ctx.save();
+
+    ctx.translate(x, y);
+
+    const flap = Math.sin(t * 12) * 35;
+
+    ctx.strokeStyle = "#303c52";
+
+    ctx.lineWidth = 12;
+
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+
+    ctx.moveTo(-30, 0);
+
+    ctx.quadraticCurveTo(-75, -60 + flap, -110, -20);
+
+    ctx.moveTo(30, 0);
+
+    ctx.quadraticCurveTo(75, -60 - flap, 110, -20);
+
+    ctx.stroke();
+
+    ellipse(0, 0, 35, 25, "#ff8c66");
+
+    ellipse(12, -5, 5, 5, "#111");
+
+    ctx.restore();
+
+}
+
+
+/* =====================================
+   WALKING CHARACTER
+===================================== */
+
+function drawWalker(t) {
+
+    const x = 200 + (t / 10) * 1500;
+
+    const y = 800;
+
+    const step = Math.sin(t * 7);
+
+    ctx.save();
+
+    ctx.translate(x, y);
+
+    // HEAD
+
+    ellipse(0, -190, 40, 45, "#efb18d");
+
+    // BODY
+
+    ctx.fillStyle = "#5d78ec";
+
+    ctx.fillRect(-35, -145, 70, 110);
+
+    // ARMS
+
+    line(-30, -135, -55, -100 + step * 30, "#efb18d", 16);
+
+    line(30, -135, 55, -100 - step * 30, "#efb18d", 16);
+
+    // LEGS
+
+    line(-15, -35, -35 + step * 35, 0, "#30394f", 20);
+
+    line(15, -35, 35 - step * 35, 0, "#30394f", 20);
+
+    ctx.restore();
+
+}
+
+
+/* =====================================
+   ROCKET
+===================================== */
+
+function drawRocket(t) {
+
+    const x = 960;
+
+    const y = 900 - t * 65;
+
+    ctx.save();
+
+    ctx.translate(x, y);
+
+    ctx.fillStyle = "#f2f4fa";
+
+    ctx.beginPath();
+
+    ctx.moveTo(0, -120);
+
+    ctx.quadraticCurveTo(85, -40, 55, 80);
+
+    ctx.lineTo(-55, 80);
+
+    ctx.quadraticCurveTo(-85, -40, 0, -120);
+
+    ctx.fill();
+
+
+    // Window
+
+    ellipse(0, -25, 22, 22, "#5ac8ef");
+
+
+    // Flame
+
+    ctx.fillStyle = "#ff9b48";
+
+    ctx.beginPath();
+
+    ctx.moveTo(-25, 75);
+
+    ctx.lineTo(0, 170 + Math.sin(t * 20) * 25);
+
+    ctx.lineTo(25, 75);
+
+    ctx.fill();
+
+    ctx.restore();
+
+}
+
+
+/* =====================================
+   SCENE RENDERER
+===================================== */
+
+function render(t) {
+
+    ctx.clearRect(0, 0, W, H);
+
+    drawBackground(t);
+
+
+    switch(animation.type) {
+
+        case "dance":
+
+            drawDancer(t);
+
+            break;
+
+
+        case "car":
+
+            drawMountains();
+
+            // Road
+
+            rect(0, 850, W, 230, "#505866");
+
+            for(let i = 0; i < 12; i++) {
+
+                const x = (i * 250 - t * 300) % 2200;
+
+                rect(x, 950, 120, 10, "#f5e6a8");
+
+            }
+
+            drawCar(t);
+
+            break;
+
+
+        case "bird":
+
+            drawMountains();
+
+            drawSun(1550, 220, 85, t);
+
+            for(let i = 0; i < 5; i++) {
+
+                const x = ((i * 450 + t * 35) % 2300) - 200;
+
+                drawCloud(x, 180 + i * 80, 0.8);
+
+            }
+
+            drawBird(t);
+
+            break;
+
+
+        case "sunrise":
+
+            const sky = ctx.createLinearGradient(0, 0, 0, H);
+
+            sky.addColorStop(0, "#273f79");
+
+            sky.addColorStop(0.55, "#ff9d7b");
+
+            sky.addColorStop(1, "#ffe2a1");
+
+            ctx.fillStyle = sky;
+
+            ctx.fillRect(0, 0, W, H);
+
+            const sunY = 650 - ease(t / 10) * 300;
+
+            drawSun(960, sunY, 100, t);
+
+            drawMountains();
+
+            rect(0, 850, W, 230, "#426b51");
+
+            break;
+
+
+        case "walk":
+
+            drawMountains();
+
+            rect(0, 850, W, 230, "#92a27a");
+
+            drawWalker(t);
+
+            break;
+
+
+        case "rocket":
+
+            ctx.fillStyle = "#101a3c";
+
+            ctx.fillRect(0, 0, W, H);
+
+            for(let i = 0; i < 80; i++) {
+
+                const x = (i * 239) % W;
+
+                const y = (i * 137) % H;
+
+                ellipse(x, y, 3, 3, "#ffffff");
+
+            }
+
+            drawRocket(t);
+
+            break;
+
+
+        default:
+
+            drawMountains();
+
+            drawSun(1550, 230, 90, t);
+
+            drawDancer(t);
+
+    }
+
+}
+
+
+/* =====================================
+   LOCAL PROMPT INTERPRETER
+===================================== */
+
+function interpretPrompt(prompt) {
+
+    const p = prompt.toLowerCase();
+
+    let type = "generic";
+
+    if (
+        p.includes("danc") ||
+        p.includes("hip hop") ||
+        p.includes("funny")
+    ) {
+
+        type = "dance";
+
+    }
+
+    else if (
+        p.includes("car") ||
+        p.includes("driv")
+    ) {
+
+        type = "car";
+
+    }
+
+    else if (
+        p.includes("bird") ||
+        p.includes("fly")
+    ) {
+
+        type = "bird";
+
+    }
+
+    else if (
+        p.includes("sunrise") ||
+        p.includes("sunset") ||
+        p.includes("village")
+    ) {
+
+        type = "sunrise";
+
+    }
+
+    else if (
+        p.includes("walk") ||
+        p.includes("person")
+    ) {
+
+        type = "walk";
+
+    }
+
+    else if (
+        p.includes("rocket") ||
+        p.includes("space")
+    ) {
+
+        type = "rocket";
+
+    }
+
+
+    return {
+
+        type,
+
+        prompt,
+
+        background: animation.background
+
+    };
+
+}
+
+
+/* =====================================
+   AI API INTEGRATION
+===================================== */
+
+/*
+Expected backend endpoint:
+
+POST /api/interpret-animation
+
+Request:
+
+{
+    "prompt": "A car driving through a city",
+    "duration": 10,
+    "resolution": "1920x1080"
+}
+
+Expected response:
+
+{
+    "type": "car",
+    "background": "#87bce8"
+}
+
+The endpoint must return a valid scene type.
+*/
+
+async function generateAnimation() {
+
+    const prompt = document.getElementById("prompt").value.trim();
+
+    if(!prompt) {
+
+        alert("Please describe your animation first.");
+
+        return;
+
+    }
+
+    const btn = document.getElementById("generateBtn");
+
+    btn.disabled = true;
+
+    btn.textContent = "GENERATING...";
+
+    try {
+
+        let blueprint = null;
+
+        try {
+
+            const response = await fetch(
+                "/api/interpret-animation",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+
+                        prompt,
+
+                        duration: 10,
+
+                        resolution: "1920x1080"
+
+                    })
+
+                }
+            );
+
+            if(!response.ok) {
+
+                throw new Error("AI endpoint unavailable");
+
+            }
+
+            blueprint = await response.json();
+
+        }
+
+        catch(error) {
+
+            console.info(
+                "Using local prompt interpreter:",
+                error.message
+            );
+
+        }
+
+
+        if(!blueprint) {
+
+            blueprint = interpretPrompt(prompt);
+
+        }
+
+
+        const allowedTypes = [
+            "generic",
+            "dance",
+            "car",
+            "bird",
+            "sunrise",
+            "walk",
+            "rocket"
+        ];
+
+        animation = {
+
+            ...animation,
+
+            ...blueprint,
+
+            type: allowedTypes.includes(blueprint.type)
+                ? blueprint.type
+                : "generic",
+
+            prompt
+
+        };
+
+
+        document.getElementById("sceneType").value =
+            animation.type;
+
+
+        document.getElementById("bgColor").value =
+            animation.background;
+
+
+        document.getElementById("sceneInfo").textContent =
+
+            "Scene: " + animation.type.toUpperCase() +
+            "\n\nDuration: 10 seconds" +
+            "\n\nResolution: 1920 × 1080" +
+            "\n\nPrompt: " + prompt +
+            "\n\nRenderer: Canvas 2D";
+
+
+        currentTime = 0;
+
+        playing = false;
+
+        render(0);
+
+        updateTimeline();
+
+    }
+
+    catch(error) {
+
+        console.error(error);
+
+        alert("Animation generation failed.");
+
+    }
+
+    finally {
+
+        btn.disabled = false;
+
+        btn.textContent = "✦ GENERATE ANIMATION";
+
+    }
+
+}
+
+
+document.getElementById("generateBtn")
+    .addEventListener("click", generateAnimation);
+
+
+/* =====================================
+   QUICK PROMPTS
+===================================== */
+
+document.querySelectorAll(".preset").forEach(button => {
+
+    button.addEventListener("click", () => {
+
+        document.getElementById("prompt").value =
+            button.dataset.prompt;
+
+        generateAnimation();
+
+    });
+
+});
+
+
+/* =====================================
+   PROPERTY CONTROLS
+===================================== */
+
+document.getElementById("speed").addEventListener(
+    "input",
+    e => {
+
+        speed = Number(e.target.value);
+
+    }
+);
+
+
+document.getElementById("bgColor").addEventListener(
+    "input",
+    e => {
+
+        animation.background = e.target.value;
+
+        render(currentTime);
+
+    }
+);
+
+
+document.getElementById("sceneType").addEventListener(
+    "change",
+    e => {
+
+        animation.type = e.target.value;
+
+        currentTime = 0;
+
+        render(0);
+
+    }
+);
+
+
+/* =====================================
+   TIMELINE
+===================================== */
+
+const scrubber = document.getElementById("scrubber");
+
+const playhead = document.getElementById("playhead");
+
+const timecode = document.getElementById("timecode");
+
+
+function updateTimeline() {
+
+    const percentage = currentTime / DURATION * 100;
+
+    scrubber.value = currentTime;
+
+    playhead.style.left = percentage + "%";
+
+
+    const seconds = Math.floor(currentTime);
+
+    const frames = Math.floor(
+        (currentTime % 1) * 30
+    );
+
+    timecode.textContent =
+
+        "00:" +
+
+        String(seconds).padStart(2, "0") +
+
+        ":" +
+
+        String(frames).padStart(2, "0");
+
+}
+
+
+scrubber.addEventListener("input", e => {
+
+    currentTime = Number(e.target.value);
+
+    playing = false;
+
+    render(currentTime);
+
+    updateTimeline();
+
+});
+
+
+/* =====================================
+   PLAYBACK
+===================================== */
+
+function play() {
+
+    if(currentTime >= DURATION) {
+
+        currentTime = 0;
+
+    }
+
+    playing = true;
+
+    lastTimestamp = 0;
+
+    requestAnimationFrame(animationLoop);
+
+}
+
+
+function pause() {
+
+    playing = false;
+
+}
+
+
+function restart() {
+
+    playing = false;
+
+    currentTime = 0;
+
+    render(0);
+
+    updateTimeline();
+
+}
+
+
+document.getElementById("playBtn")
+    .addEventListener("click", play);
+
+
+document.getElementById("pauseBtn")
+    .addEventListener("click", pause);
+
+
+document.getElementById("restartBtn")
+    .addEventListener("click", restart);
+
+
+/* =====================================
+   ANIMATION LOOP
+===================================== */
+
+function animationLoop(timestamp) {
+
+    if(!playing) return;
+
+    if(!lastTimestamp) {
+
+        lastTimestamp = timestamp;
+
+    }
+
+    const delta = (timestamp - lastTimestamp) / 1000;
+
+    lastTimestamp = timestamp;
+
+
+    currentTime += delta * speed;
+
+    if(currentTime >= DURATION) {
+
+        currentTime = DURATION;
+
+        playing = false;
+
+    }
+
+
+    render(currentTime);
+
+    updateTimeline();
+
+
+    if(playing) {
+
+        requestAnimationFrame(animationLoop);
+
+    }
+
+}
+
+
+/* =====================================
+   VIDEO EXPORT
+===================================== */
+
+async function exportVideo() {
+
+    if(exportRunning) return;
+
+    if(!window.MediaRecorder || !canvas.captureStream) {
+
+        alert("Your browser does not support video recording.");
+
+        return;
+
+    }
+
+    const exportBtn = document.getElementById("exportBtn");
+
+    exportRunning = true;
+
+    exportBtn.disabled = true;
+
+    exportBtn.textContent = "RENDERING...";
+
+
+    playing = false;
+
+    const originalTime = currentTime;
+
+    const originalSpeed = speed;
+
+    speed = 1;
+
+    currentTime = 0;
+
+
+    const stream = canvas.captureStream(30);
+
+    let mimeType = "";
+
+    if(MediaRecorder.isTypeSupported("video/webm;codecs=vp9")) {
+
+        mimeType = "video/webm;codecs=vp9";
+
+    }
+
+    else if(MediaRecorder.isTypeSupported("video/webm;codecs=vp8")) {
+
+        mimeType = "video/webm;codecs=vp8";
+
+    }
+
+    else {
+
+        mimeType = "video/webm";
+
+    }
+
+
+    mediaChunks = [];
+
+    recorder = new MediaRecorder(
+        stream,
+        {
+            mimeType,
+            videoBitsPerSecond: 12000000
+        }
+    );
+
+
+    recorder.ondataavailable = e => {
+
+        if(e.data.size > 0) {
+
+            mediaChunks.push(e.data);
+
+        }
+
+    };
+
+
+    recorder.onstop = () => {
+
+        const blob = new Blob(
+            mediaChunks,
+            { type: "video/webm" }
+        );
+
+        const url = URL.createObjectURL(blob);
+
+        const a = document.createElement("a");
+
+        a.href = url;
+
+        a.download = "footage-animation-10s.webm";
+
+        a.click();
+
+        setTimeout(() => URL.revokeObjectURL(url), 30000);
+
+        stream.getTracks().forEach(track => track.stop());
+
+        currentTime = originalTime;
+
+        speed = originalSpeed;
+
+        render(currentTime);
+
+        updateTimeline();
+
+        exportRunning = false;
+
+        exportBtn.disabled = false;
+
+        exportBtn.textContent = "EXPORT VIDEO";
+
+    };
+
+
+    recorder.start();
+
+
+    const start = performance.now();
+
+    function renderExportFrame(now) {
+
+        const elapsed = (now - start) / 1000;
+
+        currentTime = Math.min(elapsed, DURATION);
+
+        render(currentTime);
+
+        updateTimeline();
+
+
+        if(elapsed < DURATION) {
+
+            requestAnimationFrame(renderExportFrame);
+
+        }
+
+        else {
+
+            recorder.stop();
+
+        }
+
+    }
+
+
+    requestAnimationFrame(renderExportFrame);
+
+}
+
+
+document.getElementById("exportBtn")
+    .addEventListener("click", exportVideo);
+
+
+/* =====================================
+   INITIALIZATION
+===================================== */
+
+animation.type = "generic";
+
+render(0);
+
+updateTimeline();
+
+</script>
 
 </body>
 
