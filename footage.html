@@ -5,13 +5,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>2D Vector Animation Studio</title>
+<title>The Two Brothers - 2D Animation</title>
 
 <style>
-
-/* =========================
-   GLOBAL
-========================= */
 
 * {
     margin: 0;
@@ -20,2387 +16,1396 @@
 }
 
 body {
-    background: #111318;
-    color: #e6e8ed;
+    background: #101820;
     font-family: Arial, sans-serif;
     overflow: hidden;
-    font-size: 13px;
 }
 
-button, input, select {
-    font: inherit;
+#stage {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    background: #101820;
+    overflow: hidden;
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+/* CONTROLS */
+
+.controls {
+    position: absolute;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    gap: 12px;
+
+    z-index: 10;
 }
 
 button {
+    border: 1px solid rgba(255,255,255,0.25);
+    background: rgba(10,20,30,0.85);
+
+    color: white;
+
+    padding: 12px 22px;
+
     cursor: pointer;
-    color: inherit;
-}
 
-:root {
-    --panel: #1b1e25;
-    --panel2: #222630;
-    --border: #303540;
-    --accent: #6c9cff;
-    --muted: #9299a8;
-}
-
-
-/* =========================
-   APPLICATION
-========================= */
-
-.app {
-    width: 100vw;
-    height: 100vh;
-
-    display: flex;
-    flex-direction: column;
-}
-
-
-/* =========================
-   TOP BAR
-========================= */
-
-.topbar {
-    height: 48px;
-    flex-shrink: 0;
-
-    background: #191c22;
-
-    border-bottom: 1px solid var(--border);
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 0 15px;
-}
-
-.brand {
-    font-weight: bold;
-    font-size: 14px;
-    letter-spacing: 1px;
-}
-
-.brand span {
-    color: var(--accent);
-}
-
-.top-actions {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.btn {
-    border: 1px solid var(--border);
-    background: #262b35;
-
-    padding: 7px 12px;
-
-    border-radius: 4px;
-
-    font-size: 11px;
-}
-
-.btn:hover {
-    background: #343c4b;
-}
-
-.primary {
-    background: #477fe5;
-    border-color: #477fe5;
-}
-
-.primary:hover {
-    background: #6092f0;
-}
-
-
-/* =========================
-   MAIN WORKSPACE
-========================= */
-
-.workspace {
-    flex: 1;
-    min-height: 0;
-
-    display: grid;
-
-    grid-template-columns: 54px minmax(0,1fr) 255px;
-}
-
-
-/* =========================
-   LEFT TOOLBAR
-========================= */
-
-.toolbar {
-    background: var(--panel);
-
-    border-right: 1px solid var(--border);
-
-    display: flex;
-    flex-direction: column;
-
-    align-items: center;
-
-    padding: 12px 0;
-    gap: 7px;
-}
-
-.tool {
-    width: 38px;
-    height: 38px;
-
-    background: transparent;
-
-    border: 1px solid transparent;
     border-radius: 5px;
 
-    font-size: 17px;
-
-    color: #b4bdce;
-}
-
-.tool:hover,
-.tool.active {
-    background: #303b51;
-    border-color: #547cc3;
-    color: white;
-}
-
-.tool-separator {
-    width: 25px;
-    height: 1px;
-    background: var(--border);
-    margin: 5px 0;
-}
-
-
-/* =========================
-   CANVAS AREA
-========================= */
-
-.canvas-area {
-    min-width: 0;
-
-    display: flex;
-    flex-direction: column;
-
-    background: #111318;
-}
-
-.canvas-header {
-    height: 38px;
-    flex-shrink: 0;
-
-    background: #1b1e25;
-
-    border-bottom: 1px solid var(--border);
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 0 15px;
-
-    color: var(--muted);
     font-size: 11px;
+    letter-spacing: 2px;
+
+    transition: 0.3s;
 }
 
-.stage-container {
-    flex: 1;
-    min-height: 0;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    overflow: hidden;
-
-    background-color: #111318;
-
-    background-image:
-        radial-gradient(#343944 1px, transparent 1px);
-
-    background-size: 18px 18px;
+button:hover {
+    background: #e7c17b;
+    color: #101820;
 }
 
-.stage {
-    position: relative;
+/* SCENE INDICATOR */
 
-    width: min(90%, 960px, calc((100vh - 300px) * 16 / 9));
+.scene-label {
+    position: absolute;
+    top: 25px;
+    left: 30px;
 
-    aspect-ratio: 16 / 9;
+    color: rgba(255,255,255,0.7);
 
-    background: white;
-
-    box-shadow: 0 10px 45px rgba(0,0,0,.5);
-
-    overflow: hidden;
-}
-
-#canvas {
-    display: block;
-    width: 100%;
-    height: 100%;
-
-    touch-action: none;
-}
-
-.statusbar {
-    height: 27px;
-    flex-shrink: 0;
-
-    background: #1b1e25;
-
-    border-top: 1px solid var(--border);
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 0 12px;
-
-    color: var(--muted);
-    font-size: 10px;
-}
-
-
-/* =========================
-   RIGHT INSPECTOR
-========================= */
-
-.inspector {
-    background: var(--panel);
-
-    border-left: 1px solid var(--border);
-
-    overflow-y: auto;
-}
-
-.panel-section {
-    padding: 15px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.panel-title {
     font-size: 11px;
-    font-weight: bold;
-
-    color: #aab4c5;
-
-    letter-spacing: 1px;
-
-    margin-bottom: 15px;
-}
-
-.field {
-    margin-bottom: 12px;
-}
-
-.field label {
-    display: block;
-
-    color: var(--muted);
-
-    font-size: 10px;
-
-    margin-bottom: 6px;
-}
-
-.field input,
-.field select {
-
-    width: 100%;
-
-    height: 30px;
-
-    background: #11151d;
-
-    border: 1px solid #343b48;
-
-    border-radius: 4px;
-
-    padding: 0 8px;
-
-    color: white;
-
-    outline: none;
-}
-
-.field input:focus {
-    border-color: var(--accent);
-}
-
-.row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-}
-
-.color-input {
-    height: 35px !important;
-    padding: 3px !important;
-    cursor: pointer;
-}
-
-.layers {
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-}
-
-.layer {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 9px;
-
-    border-radius: 4px;
-
-    background: #252a34;
-
-    cursor: pointer;
-}
-
-.layer.active {
-    background: #30466a;
-    outline: 1px solid #547cc3;
-}
-
-.layer-name {
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.layer-type {
-    font-size: 9px;
-    color: #8c9bb3;
-}
-
-
-/* =========================
-   TIMELINE
-========================= */
-
-.timeline {
-    height: 205px;
-    flex-shrink: 0;
-
-    background: #1a1d24;
-
-    border-top: 1px solid var(--border);
-
-    display: flex;
-    flex-direction: column;
-}
-
-.timeline-header {
-    height: 43px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-
-    padding: 0 13px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.timeline-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.play-btn {
-    width: 30px;
-    height: 27px;
-
-    border: 1px solid var(--border);
-    background: #292e39;
-
-    border-radius: 4px;
-}
-
-.timeline-info {
-    color: var(--muted);
-    font-size: 11px;
-}
-
-.timeline-body {
-    flex: 1;
-    min-height: 0;
-    overflow: auto;
-}
-
-.ruler {
-    height: 30px;
-
-    position: relative;
-
-    margin-left: 120px;
-
-    border-bottom: 1px solid var(--border);
-}
-
-.tick {
-    position: absolute;
-    top: 0;
-    height: 100%;
-
-    border-left: 1px solid #525967;
-
-    padding-left: 4px;
-
-    font-size: 9px;
-    color: #aab4c5;
-}
-
-.timeline-row {
-    display: flex;
-    height: 34px;
-
-    border-bottom: 1px solid #30343d;
-}
-
-.timeline-label {
-    width: 120px;
-    flex-shrink: 0;
-
-    background: #222630;
-
-    padding: 10px;
-
-    font-size: 10px;
-
-    border-right: 1px solid var(--border);
-
-    overflow: hidden;
-    white-space: nowrap;
-    text-overflow: ellipsis;
-}
-
-.track {
-    position: relative;
-    flex: 1;
-
-    background:
-        repeating-linear-gradient(
-            90deg,
-            transparent 0,
-            transparent 19px,
-            rgba(255,255,255,.035) 20px
-        );
-}
-
-.keyframe {
-    position: absolute;
-
-    width: 10px;
-    height: 10px;
-
-    background: #f5bd57;
-
-    transform: translate(-50%, -50%) rotate(45deg);
-
-    top: 50%;
-
-    border-radius: 1px;
-
-    pointer-events: none;
-}
-
-.playhead {
-    position: absolute;
-
-    top: 0;
-    bottom: 0;
-
-    width: 1px;
-
-    background: #ff626e;
+    letter-spacing: 3px;
 
     z-index: 5;
-
-    pointer-events: none;
-}
-
-.playhead::before {
-    content: "";
-
-    position: absolute;
-
-    top: 0;
-    left: -5px;
-
-    width: 11px;
-    height: 9px;
-
-    background: #ff626e;
-
-    clip-path: polygon(0 0,100% 0,50% 100%);
-}
-
-.empty-message {
-    color: #758096;
-    font-size: 11px;
-    text-align: center;
-    padding: 12px;
-}
-
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media(max-width: 850px) {
-
-    .workspace {
-        grid-template-columns: 45px minmax(0,1fr) 190px;
-    }
-
-    .timeline {
-        height: 180px;
-    }
-
-    .topbar {
-        padding: 0 7px;
-    }
-
-    .btn {
-        padding: 6px 7px;
-        font-size: 10px;
-    }
-
 }
 
 </style>
-</head>
 
+</head>
 
 <body>
 
-<div class="app">
+<div id="stage">
 
+    <canvas id="canvas"></canvas>
 
-<!-- TOP BAR -->
-
-<header class="topbar">
-
-    <div class="brand">
-        VECTOR<span>LAB</span>
+    <div class="scene-label" id="sceneLabel">
+        THE TWO BROTHERS / 01
     </div>
 
-    <div class="top-actions">
+    <div class="controls">
 
-        <button class="btn" id="undoBtn">↶</button>
-        <button class="btn" id="redoBtn">↷</button>
+        <button id="playBtn">PAUSE</button>
 
-        <button class="btn" id="saveBtn">SAVE PROJECT</button>
-
-        <button class="btn" id="loadBtn">OPEN</button>
-
-        <button class="btn" id="svgBtn">EXPORT SVG</button>
-
-        <button class="btn primary" id="pngBtn">EXPORT PNG</button>
-
-        <input type="file" id="fileInput" accept=".json" hidden>
+        <button id="restartBtn">RESTART</button>
 
     </div>
-
-</header>
-
-
-<!-- MAIN WORKSPACE -->
-
-<div class="workspace">
-
-
-<!-- LEFT TOOLBAR -->
-
-<aside class="toolbar">
-
-    <button class="tool active" data-tool="select" title="Select">↖</button>
-
-    <div class="tool-separator"></div>
-
-    <button class="tool" data-tool="rect" title="Rectangle">▭</button>
-
-    <button class="tool" data-tool="circle" title="Circle">○</button>
-
-    <button class="tool" data-tool="ellipse" title="Ellipse">⬭</button>
-
-    <button class="tool" data-tool="line" title="Line">╱</button>
-
-    <button class="tool" data-tool="text" title="Text">T</button>
-
-    <button class="tool" data-tool="freehand" title="Freehand">✎</button>
-
-    <div class="tool-separator"></div>
-
-    <button class="tool" id="deleteBtn" title="Delete selected object">⌫</button>
-
-    <button class="tool" id="keyBtn" title="Add keyframe">◆</button>
-
-</aside>
-
-
-<!-- CANVAS -->
-
-<section class="canvas-area">
-
-    <div class="canvas-header">
-
-        <span>COMPOSITION / MAIN SCENE</span>
-
-        <span>1920 × 1080 / 30 FPS</span>
-
-    </div>
-
-
-    <div class="stage-container">
-
-        <div class="stage">
-
-            <svg id="canvas"
-                 xmlns="http://www.w3.org/2000/svg"
-                 viewBox="0 0 1920 1080">
-
-                <rect width="1920"
-                      height="1080"
-                      fill="#ffffff"/>
-
-                <g id="objects"></g>
-
-            </svg>
-
-        </div>
-
-    </div>
-
-
-    <div class="statusbar">
-
-        <span id="status">Ready</span>
-
-        <span id="coordinates">X: 0 / Y: 0</span>
-
-    </div>
-
-</section>
-
-
-<!-- RIGHT INSPECTOR -->
-
-<aside class="inspector">
-
-
-    <!-- OBJECT PROPERTIES -->
-
-    <section class="panel-section">
-
-        <div class="panel-title">OBJECT PROPERTIES</div>
-
-        <div id="noSelection" class="empty-message">
-            Select an object to edit its properties.
-        </div>
-
-        <div id="properties" hidden>
-
-            <div class="field">
-
-                <label>OBJECT NAME</label>
-
-                <input id="objectName" type="text">
-
-            </div>
-
-            <div class="row">
-
-                <div class="field">
-                    <label>X POSITION</label>
-                    <input id="posX" type="number">
-                </div>
-
-                <div class="field">
-                    <label>Y POSITION</label>
-                    <input id="posY" type="number">
-                </div>
-
-            </div>
-
-            <div class="row">
-
-                <div class="field">
-                    <label>WIDTH</label>
-                    <input id="objW" type="number" min="1">
-                </div>
-
-                <div class="field">
-                    <label>HEIGHT</label>
-                    <input id="objH" type="number" min="1">
-                </div>
-
-            </div>
-
-            <div class="field">
-
-                <label>ROTATION</label>
-
-                <input id="rotation" type="number">
-
-            </div>
-
-            <div class="field">
-
-                <label>FILL COLOR</label>
-
-                <input id="fillColor"
-                       type="color"
-                       class="color-input">
-
-            </div>
-
-            <div class="field">
-
-                <label>OPACITY</label>
-
-                <input id="opacity"
-                       type="range"
-                       min="0"
-                       max="1"
-                       step="0.01">
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- LAYERS -->
-
-    <section class="panel-section">
-
-        <div class="panel-title">LAYERS</div>
-
-        <div class="layers" id="layers">
-
-            <div class="empty-message">
-                No objects yet.
-            </div>
-
-        </div>
-
-    </section>
-
-
-    <!-- ANIMATION SETTINGS -->
-
-    <section class="panel-section">
-
-        <div class="panel-title">ANIMATION SETTINGS</div>
-
-        <div class="row">
-
-            <div class="field">
-
-                <label>DURATION (SECONDS)</label>
-
-                <input id="duration"
-                       type="number"
-                       value="5"
-                       min="1"
-                       max="60">
-
-            </div>
-
-            <div class="field">
-
-                <label>FRAME RATE</label>
-
-                <select id="fps">
-
-                    <option value="24">24 FPS</option>
-                    <option value="25">25 FPS</option>
-                    <option value="30" selected>30 FPS</option>
-                    <option value="60">60 FPS</option>
-
-                </select>
-
-            </div>
-
-        </div>
-
-    </section>
-
-
-</aside>
-
-</div>
-
-
-<!-- TIMELINE -->
-
-<section class="timeline">
-
-    <div class="timeline-header">
-
-        <div class="timeline-controls">
-
-            <button class="play-btn" id="previousFrame">◀</button>
-
-            <button class="play-btn" id="playBtn">▶</button>
-
-            <button class="play-btn" id="nextFrame">▶</button>
-
-            <button class="play-btn" id="stopBtn">■</button>
-
-            <button class="btn" id="addKeyframe">+ KEYFRAME</button>
-
-        </div>
-
-        <div class="timeline-info">
-
-            TIME: <span id="timeDisplay">00:00</span>
-
-            &nbsp; | &nbsp;
-
-            FRAME: <span id="frameDisplay">0</span>
-
-        </div>
-
-    </div>
-
-
-    <div class="timeline-body" id="timelineBody">
-
-        <div class="ruler" id="ruler"></div>
-
-        <div id="tracks"></div>
-
-    </div>
-
-</section>
-
 
 </div>
 
 
 <script>
 
-/* =====================================
-   VECTORLAB ANIMATION ENGINE
-===================================== */
+// ==========================================
+// SETUP
+// ==========================================
 
-const NS = "http://www.w3.org/2000/svg";
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
 
-const svg = document.getElementById("canvas");
-const objectsGroup = document.getElementById("objects");
+const playBtn = document.getElementById("playBtn");
+const restartBtn = document.getElementById("restartBtn");
+const sceneLabel = document.getElementById("sceneLabel");
 
-const stage = document.querySelector(".stage");
+const WIDTH = 1920;
+const HEIGHT = 1080;
 
-const $ = id => document.getElementById(id);
+const DURATION = 18;
 
+let elapsed = 0;
+let playing = true;
+let lastTime = 0;
 
-let objects = [];
+let dpr = 1;
 
-let selectedId = null;
+function resize() {
 
-let currentTool = "select";
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
 
-let currentFrame = 0;
+    canvas.width = window.innerWidth * dpr;
+    canvas.height = window.innerHeight * dpr;
 
-let duration = 5;
-
-let fps = 30;
-
-let playing = false;
-
-let animationStart = 0;
-
-let animationOffset = 0;
-
-let history = [];
-
-let historyIndex = -1;
-
-let objectCounter = 0;
-
-let dragState = null;
-
-const TOTAL_FRAMES = () => duration * fps;
-
-
-/* =====================================
-   OBJECT CREATION
-===================================== */
-
-function createObject(type, x, y) {
-
-    const obj = {
-
-        id: ++objectCounter,
-
-        name: type.toUpperCase() + " " + objectCounter,
-
-        type,
-
-        x,
-        y,
-
-        w: type === "text" ? 300 : 200,
-
-        h: type === "text" ? 100 : 150,
-
-        rotation: 0,
-
-        fill: type === "text" ? "#202020" : "#6c9cff",
-
-        opacity: 1,
-
-        text: type === "text" ? "Your Text" : "",
-
-        points: [],
-
-        keyframes: [
-            {
-                frame: 0,
-
-                x,
-                y,
-
-                w: type === "text" ? 300 : 200,
-
-                h: type === "text" ? 100 : 150,
-
-                rotation: 0,
-
-                opacity: 1
-            }
-        ]
-
-    };
-
-    if (type === "freehand") {
-
-        obj.points = [{x:0,y:0}];
-
-    }
-
-    objects.push(obj);
-
-    selectedId = obj.id;
-
-    renderAll();
-
-    selectTool("select");
-
-    saveHistory();
-
-}
-
-
-/* =====================================
-   SVG ELEMENT CREATION
-===================================== */
-
-function createSVG(tag, attrs = {}) {
-
-    const el = document.createElementNS(NS, tag);
-
-    Object.entries(attrs).forEach(([key,value]) => {
-
-        el.setAttribute(key,value);
-
-    });
-
-    return el;
-
-}
-
-
-function drawObject(obj) {
-
-    const group = createSVG("g", {
-
-        "data-id": obj.id,
-
-        transform: `translate(${obj.x} ${obj.y}) rotate(${obj.rotation})`,
-
-        opacity: obj.opacity
-
-    });
-
-    let shape;
-
-    if (obj.type === "rect") {
-
-        shape = createSVG("rect", {
-
-            x: 0,
-            y: 0,
-
-            width: obj.w,
-            height: obj.h,
-
-            fill: obj.fill
-
-        });
-
-    }
-
-    else if (obj.type === "circle") {
-
-        shape = createSVG("ellipse", {
-
-            cx: obj.w/2,
-            cy: obj.h/2,
-
-            rx: obj.w/2,
-            ry: obj.h/2,
-
-            fill: obj.fill
-
-        });
-
-    }
-
-    else if (obj.type === "ellipse") {
-
-        shape = createSVG("ellipse", {
-
-            cx: obj.w/2,
-            cy: obj.h/2,
-
-            rx: obj.w/2,
-            ry: obj.h/2,
-
-            fill: obj.fill
-
-        });
-
-    }
-
-    else if (obj.type === "line") {
-
-        shape = createSVG("line", {
-
-            x1: 0,
-            y1: 0,
-
-            x2: obj.w,
-            y2: obj.h,
-
-            stroke: obj.fill,
-
-            "stroke-width": 8
-
-        });
-
-    }
-
-    else if (obj.type === "text") {
-
-        shape = createSVG("text", {
-
-            x: 0,
-            y: Math.min(obj.h, 80),
-
-            fill: obj.fill,
-
-            "font-size": Math.min(80,obj.h),
-
-            "font-weight": "bold"
-
-        });
-
-        shape.textContent = obj.text;
-
-    }
-
-    else if (obj.type === "freehand") {
-
-        const path = obj.points.map((p,i) =>
-
-            `${i===0 ? "M":"L"} ${p.x} ${p.y}`
-
-        ).join(" ");
-
-        shape = createSVG("path", {
-
-            d: path,
-
-            fill: "none",
-
-            stroke: obj.fill,
-
-            "stroke-width": 8,
-
-            "stroke-linecap": "round",
-
-            "stroke-linejoin": "round"
-
-        });
-
-    }
-
-    if (shape) group.appendChild(shape);
-
-
-    // Selection outline
-
-    if (selectedId === obj.id) {
-
-        const box = createSVG("rect", {
-
-            x: -4,
-            y: -4,
-
-            width: obj.w + 8,
-            height: obj.h + 8,
-
-            fill: "none",
-
-            stroke: "#3188ff",
-
-            "stroke-width": 3,
-
-            "stroke-dasharray": "8 5",
-
-            "pointer-events": "none"
-
-        });
-
-        group.appendChild(box);
-
-    }
-
-    return group;
-
-}
-
-
-/* =====================================
-   RENDERING
-===================================== */
-
-function renderAll() {
-
-    objectsGroup.innerHTML = "";
-
-    objects.forEach(obj => {
-
-        objectsGroup.appendChild(drawObject(obj));
-
-    });
-
-    renderLayers();
-
-    updateInspector();
-
-    renderTimeline();
-
-}
-
-
-function renderLayers() {
-
-    const container = $("layers");
-
-    container.innerHTML = "";
-
-    [...objects].reverse().forEach(obj => {
-
-        const layer = document.createElement("div");
-
-        layer.className = "layer";
-
-        if (obj.id === selectedId) {
-
-            layer.classList.add("active");
-
-        }
-
-        layer.innerHTML = `
-
-            <span class="layer-name">
-                ${escapeHTML(obj.name)}
-            </span>
-
-            <span class="layer-type">
-                ${obj.type.toUpperCase()}
-            </span>
-
-        `;
-
-        layer.addEventListener("click", () => {
-
-            selectedId = obj.id;
-
-            renderAll();
-
-        });
-
-        container.appendChild(layer);
-
-    });
-
-    if (!objects.length) {
-
-        container.innerHTML =
-            '<div class="empty-message">No objects yet.</div>';
-
-    }
-
-}
-
-
-function escapeHTML(value) {
-
-    return String(value).replace(/[&<>"']/g, char => ({
-
-        "&":"&amp;",
-        "<":"&lt;",
-        ">":"&gt;",
-        '"':"&quot;",
-        "'":"&#39;"
-
-    })[char]);
-
-}
-
-
-/* =====================================
-   SELECTED OBJECT
-===================================== */
-
-function selectedObject() {
-
-    return objects.find(o => o.id === selectedId);
-
-}
-
-
-function updateInspector() {
-
-    const obj = selectedObject();
-
-    $("noSelection").hidden = !!obj;
-
-    $("properties").hidden = !obj;
-
-    if (!obj) return;
-
-    $("objectName").value = obj.name;
-
-    $("posX").value = Math.round(obj.x);
-
-    $("posY").value = Math.round(obj.y);
-
-    $("objW").value = Math.round(obj.w);
-
-    $("objH").value = Math.round(obj.h);
-
-    $("rotation").value = Math.round(obj.rotation);
-
-    $("fillColor").value = obj.fill;
-
-    $("opacity").value = obj.opacity;
-
-}
-
-
-/* =====================================
-   PROPERTY INPUTS
-===================================== */
-
-function bindInput(id, property, type = "number") {
-
-    $(id).addEventListener("input", e => {
-
-        const obj = selectedObject();
-
-        if (!obj) return;
-
-        let value = type === "number"
-            ? Number(e.target.value)
-            : e.target.value;
-
-        if (type === "number" && !Number.isFinite(value)) return;
-
-        if (property === "name") {
-
-            obj.name = value;
-
-        } else {
-
-            obj[property] = value;
-
-        }
-
-        renderAll();
-
-    });
-
-    $(id).addEventListener("change", saveHistory);
-
-}
-
-
-bindInput("objectName","name","text");
-
-bindInput("posX","x");
-bindInput("posY","y");
-
-bindInput("objW","w");
-bindInput("objH","h");
-
-bindInput("rotation","rotation");
-
-bindInput("fillColor","fill","text");
-
-bindInput("opacity","opacity");
-
-
-/* =====================================
-   TOOLS
-===================================== */
-
-function selectTool(tool) {
-
-    currentTool = tool;
-
-    document.querySelectorAll(".tool[data-tool]").forEach(btn => {
-
-        btn.classList.toggle(
-
-            "active",
-
-            btn.dataset.tool === tool
-
-        );
-
-    });
-
-}
-
-
-document.querySelectorAll(".tool[data-tool]").forEach(btn => {
-
-    btn.addEventListener("click", () => {
-
-        selectTool(btn.dataset.tool);
-
-    });
-
-});
-
-
-/* =====================================
-   CANVAS COORDINATES
-===================================== */
-
-function getPoint(e) {
-
-    const p = svg.createSVGPoint();
-
-    p.x = e.clientX;
-    p.y = e.clientY;
-
-    const matrix = svg.getScreenCTM().inverse();
-
-    const point = p.matrixTransform(matrix);
-
-    return {
-
-        x: point.x,
-        y: point.y
-
-    };
-
-}
-
-
-/* =====================================
-   MOUSE INTERACTION
-===================================== */
-
-svg.addEventListener("pointerdown", e => {
-
-    if (playing) return;
-
-    const p = getPoint(e);
-
-    const target = e.target.closest("[data-id]");
-
-    if (currentTool === "select") {
-
-        if (target) {
-
-            const id = Number(target.dataset.id);
-
-            selectedId = id;
-
-            const obj = selectedObject();
-
-            dragState = {
-
-                x: p.x,
-                y: p.y,
-
-                objectX: obj.x,
-                objectY: obj.y
-
-            };
-
-            svg.setPointerCapture(e.pointerId);
-
-        } else {
-
-            selectedId = null;
-
-        }
-
-        renderAll();
-
-        return;
-
-    }
-
-
-    if (currentTool === "rect" ||
-        currentTool === "circle" ||
-        currentTool === "ellipse" ||
-        currentTool === "line") {
-
-        const type = currentTool;
-
-        const obj = createObject(type,p.x,p.y);
-
-        dragState = {
-
-            drawing: true,
-
-            x: p.x,
-            y: p.y,
-
-            objectId: obj.id
-
-        };
-
-        svg.setPointerCapture(e.pointerId);
-
-        return;
-
-    }
-
-
-    if (currentTool === "text") {
-
-        const text = prompt("Enter your text:", "Hello World");
-
-        if (text !== null) {
-
-            const obj = createObject("text",p.x,p.y);
-
-            obj.text = text;
-
-            renderAll();
-
-            saveHistory();
-
-        }
-
-        return;
-
-    }
-
-
-    if (currentTool === "freehand") {
-
-        const obj = createObject("freehand",p.x,p.y);
-
-        obj.points = [{x:0,y:0}];
-
-        dragState = {
-
-            drawing: true,
-
-            objectId: obj.id,
-
-            x: p.x,
-            y: p.y
-
-        };
-
-        svg.setPointerCapture(e.pointerId);
-
-    }
-
-});
-
-
-svg.addEventListener("pointermove", e => {
-
-    const p = getPoint(e);
-
-    $("coordinates").textContent =
-        `X: ${Math.round(p.x)} / Y: ${Math.round(p.y)}`;
-
-    if (!dragState || playing) return;
-
-    const obj = objects.find(o => o.id === dragState.objectId);
-
-    if (dragState.drawing && obj) {
-
-        if (obj.type === "freehand") {
-
-            obj.points.push({
-
-                x: p.x - obj.x,
-                y: p.y - obj.y
-
-            });
-
-        } else {
-
-            obj.x = Math.min(dragState.x,p.x);
-
-            obj.y = Math.min(dragState.y,p.y);
-
-            obj.w = Math.abs(p.x - dragState.x);
-
-            obj.h = Math.abs(p.y - dragState.y);
-
-        }
-
-        objectsGroup.innerHTML = "";
-
-        objects.forEach(o => {
-
-            objectsGroup.appendChild(drawObject(o));
-
-        });
-
-        return;
-
-    }
-
-
-    const selected = selectedObject();
-
-    if (selected && !dragState.drawing) {
-
-        selected.x =
-            dragState.objectX + p.x - dragState.x;
-
-        selected.y =
-            dragState.objectY + p.y - dragState.y;
-
-        objectsGroup.innerHTML = "";
-
-        objects.forEach(o => {
-
-            objectsGroup.appendChild(drawObject(o));
-
-        });
-
-        updateInspector();
-
-    }
-
-});
-
-
-function finishPointer(e) {
-
-    if (!dragState) return;
-
-    const wasDrawing = dragState.drawing;
-
-    dragState = null;
-
-    if (wasDrawing || selectedObject()) {
-
-        saveHistory();
-
-        renderAll();
-
-    }
-
-}
-
-svg.addEventListener("pointerup", finishPointer);
-
-svg.addEventListener("pointercancel", finishPointer);
-
-
-/* =====================================
-   DELETE
-===================================== */
-
-function deleteSelected() {
-
-    if (!selectedId) return;
-
-    objects = objects.filter(o => o.id !== selectedId);
-
-    selectedId = null;
-
-    renderAll();
-
-    saveHistory();
-
-}
-
-$("deleteBtn").addEventListener("click", deleteSelected);
-
-
-window.addEventListener("keydown", e => {
-
-    if (e.key === "Delete" || e.key === "Backspace") {
-
-        if (!["INPUT","TEXTAREA"].includes(document.activeElement.tagName)) {
-
-            deleteSelected();
-
-        }
-
-    }
-
-});
-
-
-/* =====================================
-   ANIMATION KEYFRAMES
-===================================== */
-
-function addKeyframe() {
-
-    const obj = selectedObject();
-
-    if (!obj) {
-
-        alert("Select an object first.");
-
-        return;
-
-    }
-
-    const existing = obj.keyframes.find(
-
-        k => k.frame === currentFrame
-
-    );
-
-    const key = {
-
-        frame: currentFrame,
-
-        x: obj.x,
-        y: obj.y,
-
-        w: obj.w,
-        h: obj.h,
-
-        rotation: obj.rotation,
-
-        opacity: obj.opacity
-
-    };
-
-    if (existing) {
-
-        Object.assign(existing,key);
-
-    } else {
-
-        obj.keyframes.push(key);
-
-    }
-
-    obj.keyframes.sort((a,b) => a.frame-b.frame);
-
-    renderAll();
-
-    saveHistory();
-
-    $("status").textContent = "Keyframe added.";
-
-}
-
-
-$("keyBtn").addEventListener("click",addKeyframe);
-
-$("addKeyframe").addEventListener("click",addKeyframe);
-
-
-/* =====================================
-   KEYFRAME INTERPOLATION
-===================================== */
-
-function interpolate(a,b,t) {
-
-    return a + (b-a)*t;
-
-}
-
-
-function animateObject(obj,frame) {
-
-    const keys = obj.keyframes;
-
-    if (!keys.length) return {...obj};
-
-    if (frame <= keys[0].frame) {
-
-        return {...obj,...keys[0]};
-
-    }
-
-    if (frame >= keys[keys.length-1].frame) {
-
-        return {...obj,...keys[keys.length-1]};
-
-    }
-
-    let previous = keys[0];
-
-    let next = keys[keys.length-1];
-
-    for (let i=0;i<keys.length-1;i++) {
-
-        if (
-            frame >= keys[i].frame &&
-            frame <= keys[i+1].frame
-        ) {
-
-            previous = keys[i];
-
-            next = keys[i+1];
-
-            break;
-
-        }
-
-    }
-
-    const progress =
-
-        (frame-previous.frame) /
-        (next.frame-previous.frame);
-
-    const t = progress*progress*(3-2*progress);
-
-    const result = {...obj};
-
-    ["x","y","w","h","rotation","opacity"].forEach(prop => {
-
-        result[prop] = interpolate(
-
-            previous[prop],
-
-            next[prop],
-
-            t
-
-        );
-
-    });
-
-    return result;
-
-}
-
-
-/* =====================================
-   PLAYBACK
-===================================== */
-
-function renderFrame(frame) {
-
-    currentFrame = Math.max(
-
+    ctx.setTransform(
+        canvas.width / WIDTH,
         0,
-
-        Math.min(TOTAL_FRAMES(),Math.round(frame))
-
+        0,
+        canvas.height / HEIGHT,
+        0,
+        0
     );
 
-    objectsGroup.innerHTML = "";
+}
 
-    objects.forEach(obj => {
+window.addEventListener("resize", resize);
 
-        const animated = animateObject(obj,currentFrame);
+resize();
 
-        objectsGroup.appendChild(drawObject(animated));
 
-    });
+// ==========================================
+// HELPERS
+// ==========================================
 
-    renderTimeline();
+function clamp(v) {
 
-    $("frameDisplay").textContent = currentFrame;
+    return Math.max(0, Math.min(1, v));
 
-    const seconds = currentFrame/fps;
+}
 
-    $("timeDisplay").textContent =
+function ease(t) {
 
-        "00:" + seconds.toFixed(2).padStart(5,"0");
+    t = clamp(t);
+
+    return t * t * (3 - 2 * t);
+
+}
+
+function smooth(a, b, t) {
+
+    return ease((t - a) / (b - a));
+
+}
+
+function lerp(a, b, t) {
+
+    return a + (b - a) * t;
+
+}
+
+function alpha(value, callback) {
+
+    ctx.save();
+
+    ctx.globalAlpha = clamp(value);
+
+    callback();
+
+    ctx.restore();
+
+}
+
+function roundedRect(x,y,w,h,r,color) {
+
+    ctx.fillStyle = color;
+
+    ctx.beginPath();
+
+    ctx.roundRect(x,y,w,h,r);
+
+    ctx.fill();
+
+}
+
+function circle(x,y,r,color) {
+
+    ctx.fillStyle = color;
+
+    ctx.beginPath();
+
+    ctx.arc(x,y,r,0,Math.PI*2);
+
+    ctx.fill();
+
+}
+
+function line(x1,y1,x2,y2,color,width) {
+
+    ctx.strokeStyle = color;
+
+    ctx.lineWidth = width;
+
+    ctx.lineCap = "round";
+
+    ctx.beginPath();
+
+    ctx.moveTo(x1,y1);
+
+    ctx.lineTo(x2,y2);
+
+    ctx.stroke();
+
+}
+
+function text(content,x,y,size,color,align="center",weight="normal") {
+
+    ctx.fillStyle = color;
+
+    ctx.font = `${weight} ${size}px Arial`;
+
+    ctx.textAlign = align;
+
+    ctx.fillText(content,x,y);
 
 }
 
 
-function playLoop(now) {
+// ==========================================
+// BACKGROUND
+// ==========================================
 
-    if (!playing) return;
+function drawBackground(t) {
 
-    const elapsed = (now-animationStart)/1000;
+    const sky = ctx.createLinearGradient(0,0,0,HEIGHT);
 
-    const frame = animationOffset + elapsed*fps;
+    sky.addColorStop(0,"#182d42");
+    sky.addColorStop(0.55,"#638c91");
+    sky.addColorStop(1,"#d2c29b");
 
-    if (frame >= TOTAL_FRAMES()) {
+    ctx.fillStyle = sky;
 
-        currentFrame = 0;
-
-        animationOffset = 0;
-
-        animationStart = now;
-
-    } else {
-
-        renderFrame(frame);
-
-    }
-
-    requestAnimationFrame(playLoop);
-
-}
+    ctx.fillRect(0,0,WIDTH,HEIGHT);
 
 
-function play() {
+    // Sun
 
-    if (playing) return;
+    const sunX = 1480;
+    const sunY = 230;
 
-    if (currentFrame >= TOTAL_FRAMES()) {
-
-        currentFrame = 0;
-
-    }
-
-    playing = true;
-
-    animationOffset = currentFrame;
-
-    animationStart = performance.now();
-
-    $("playBtn").textContent = "Ⅱ";
-
-    requestAnimationFrame(playLoop);
-
-}
-
-
-function pause() {
-
-    playing = false;
-
-    $("playBtn").textContent = "▶";
-
-}
-
-
-$("playBtn").addEventListener("click",() => {
-
-    playing ? pause() : play();
-
-});
-
-
-$("stopBtn").addEventListener("click",() => {
-
-    pause();
-
-    currentFrame = 0;
-
-    renderFrame(0);
-
-});
-
-
-$("nextFrame").addEventListener("click",() => {
-
-    pause();
-
-    renderFrame(currentFrame+1);
-
-});
-
-
-$("previousFrame").addEventListener("click",() => {
-
-    pause();
-
-    renderFrame(currentFrame-1);
-
-});
-
-
-/* =====================================
-   TIMELINE RENDERING
-===================================== */
-
-function renderTimeline() {
-
-    const ruler = $("ruler");
-
-    const tracks = $("tracks");
-
-    ruler.innerHTML = "";
-
-    tracks.innerHTML = "";
-
-    const width = Math.max(
-
-        600,
-
-        TOTAL_FRAMES()*20
-
+    const glow = ctx.createRadialGradient(
+        sunX,sunY,10,
+        sunX,sunY,260
     );
 
-    ruler.style.width = width+"px";
-
-    tracks.style.width = "100%";
-
-
-    for (let frame=0;frame<=TOTAL_FRAMES();frame+=fps) {
-
-        const tick = document.createElement("div");
-
-        tick.className = "tick";
-
-        tick.style.left = (frame*20)+"px";
-
-        tick.textContent = frame/fps+"s";
-
-        ruler.appendChild(tick);
-
-    }
-
-
-    objects.forEach(obj => {
-
-        const row = document.createElement("div");
-
-        row.className = "timeline-row";
-
-
-        const label = document.createElement("div");
-
-        label.className = "timeline-label";
-
-        label.textContent = obj.name;
-
-
-        const track = document.createElement("div");
-
-        track.className = "track";
-
-        track.style.minWidth = width+"px";
-
-
-        obj.keyframes.forEach(key => {
-
-            const diamond = document.createElement("div");
-
-            diamond.className = "keyframe";
-
-            diamond.style.left = (key.frame*20)+"px";
-
-            track.appendChild(diamond);
-
-        });
-
-
-        row.appendChild(label);
-
-        row.appendChild(track);
-
-        tracks.appendChild(row);
-
-    });
-
-
-    const rulerWidth = width;
-
-    const head = document.createElement("div");
-
-    head.className = "playhead";
-
-    head.style.left =
-
-        (120 + currentFrame*20)+"px";
-
-    $("timelineBody").appendChild(head);
-
-}
-
-
-/* =====================================
-   DURATION AND FPS
-===================================== */
-
-$("duration").addEventListener("change",e => {
-
-    duration = Math.max(1,Math.min(60,Number(e.target.value)||5));
-
-    currentFrame = Math.min(currentFrame,TOTAL_FRAMES());
-
-    renderFrame(currentFrame);
-
-});
-
-
-$("fps").addEventListener("change",e => {
-
-    const oldFps = fps;
-
-    fps = Number(e.target.value);
-
-    objects.forEach(obj => {
-
-        obj.keyframes.forEach(k => {
-
-            k.frame = Math.round(k.frame/oldFps*fps);
-
-        });
-
-    });
-
-    currentFrame = Math.round(currentFrame/oldFps*fps);
-
-    renderFrame(currentFrame);
-
-});
-
-
-/* =====================================
-   UNDO / REDO
-===================================== */
-
-function saveHistory() {
-
-    const state = JSON.stringify({
-
-        objects,
-        selectedId,
-        objectCounter
-
-    });
-
-    if (history[historyIndex] === state) return;
-
-    history = history.slice(0,historyIndex+1);
-
-    history.push(state);
-
-    if (history.length>50) history.shift();
-
-    historyIndex = history.length-1;
-
-}
-
-
-function restoreHistory(index) {
-
-    if (index<0 || index>=history.length) return;
-
-    historyIndex = index;
-
-    const state = JSON.parse(history[index]);
-
-    objects = state.objects;
-
-    selectedId = state.selectedId;
-
-    objectCounter = state.objectCounter;
-
-    renderAll();
-
-    renderFrame(currentFrame);
-
-}
-
-
-$("undoBtn").addEventListener("click",() => {
-
-    restoreHistory(historyIndex-1);
-
-});
-
-
-$("redoBtn").addEventListener("click",() => {
-
-    restoreHistory(historyIndex+1);
-
-});
-
-
-/* =====================================
-   PROJECT SAVE
-===================================== */
-
-function projectData() {
-
-    return {
-
-        version: 1,
-
-        width: 1920,
-
-        height: 1080,
-
-        fps,
-
-        duration,
-
-        objects,
-
-        objectCounter
-
-    };
-
-}
-
-
-function download(filename,blob) {
-
-    const url = URL.createObjectURL(blob);
-
-    const a = document.createElement("a");
-
-    a.href = url;
-
-    a.download = filename;
-
-    a.click();
-
-    setTimeout(() => URL.revokeObjectURL(url),1000);
-
-}
-
-
-$("saveBtn").addEventListener("click",() => {
-
-    const data = JSON.stringify(projectData(),null,2);
-
-    download(
-
-        "vector-animation-project.json",
-
-        new Blob([data],{type:"application/json"})
-
+    glow.addColorStop(0,"rgba(255,225,160,0.5)");
+    glow.addColorStop(1,"rgba(255,225,160,0)");
+
+    ctx.fillStyle = glow;
+
+    ctx.fillRect(
+        sunX-260,
+        sunY-260,
+        520,
+        520
     );
 
-});
+    circle(sunX,sunY,75,"#f4d9a1");
 
 
-/* =====================================
-   PROJECT IMPORT
-===================================== */
+    // Distant hills
 
-$("loadBtn").addEventListener("click",() => {
+    ctx.fillStyle = "#526f69";
 
-    $("fileInput").click();
+    ctx.beginPath();
 
-});
+    ctx.moveTo(0,520);
+
+    ctx.quadraticCurveTo(300,350,650,520);
+
+    ctx.quadraticCurveTo(1000,330,1370,510);
+
+    ctx.quadraticCurveTo(1600,350,1920,520);
+
+    ctx.lineTo(1920,1080);
+
+    ctx.lineTo(0,1080);
+
+    ctx.fill();
 
 
-$("fileInput").addEventListener("change",async e => {
+    // Foreground landscape
 
-    const file = e.target.files[0];
+    ctx.fillStyle = "#82946d";
 
-    if (!file) return;
+    ctx.beginPath();
 
-    try {
+    ctx.moveTo(0,570);
 
-        const data = JSON.parse(await file.text());
+    ctx.quadraticCurveTo(600,480,1000,580);
 
-        if (!Array.isArray(data.objects)) {
+    ctx.quadraticCurveTo(1500,480,1920,570);
 
-            throw new Error("Invalid project.");
+    ctx.lineTo(1920,1080);
 
-        }
+    ctx.lineTo(0,1080);
 
-        objects = data.objects;
+    ctx.fill();
 
-        duration = Math.max(1,Math.min(60,Number(data.duration)||5));
 
-        fps = [24,25,30,60].includes(Number(data.fps))
-            ? Number(data.fps)
-            : 30;
+    // Grass details
 
-        objectCounter = Math.max(
+    for(let i=0;i<90;i++){
 
-            Number(data.objectCounter)||0,
+        const x=(i*157)%WIDTH;
 
-            ...objects.map(o=>Number(o.id)||0)
+        const y=650+(i*73)%420;
 
+        line(
+            x,y,
+            x-4,y-12,
+            "rgba(48,83,55,0.35)",
+            3
         );
 
-        $("duration").value = duration;
+    }
 
-        $("fps").value = fps;
+}
 
-        selectedId = null;
 
-        currentFrame = 0;
+// ==========================================
+// ROAD SYSTEM
+// ==========================================
 
-        renderAll();
+function drawRoads(t) {
 
-        renderFrame(0);
+    const forkX = 960;
+    const forkY = 650;
 
-        saveHistory();
+    // Road base
 
-        $("status").textContent = "Project imported.";
+    ctx.fillStyle = "#b69c7c";
 
-    } catch(error) {
+    ctx.beginPath();
 
-        alert("Could not open project: "+error.message);
+    ctx.moveTo(forkX-65,forkY);
+
+    ctx.lineTo(500,1080);
+
+    ctx.lineTo(1420,1080);
+
+    ctx.lineTo(forkX+65,forkY);
+
+    ctx.closePath();
+
+    ctx.fill();
+
+
+    // Left road
+
+    ctx.fillStyle = "#bca78a";
+
+    ctx.beginPath();
+
+    ctx.moveTo(forkX-40,forkY);
+
+    ctx.lineTo(0,450);
+
+    ctx.lineTo(0,760);
+
+    ctx.lineTo(700,1080);
+
+    ctx.lineTo(forkX-15,forkY);
+
+    ctx.closePath();
+
+    ctx.fill();
+
+
+    // Right road
+
+    ctx.fillStyle = "#bca78a";
+
+    ctx.beginPath();
+
+    ctx.moveTo(forkX+40,forkY);
+
+    ctx.lineTo(1920,450);
+
+    ctx.lineTo(1920,760);
+
+    ctx.lineTo(1220,1080);
+
+    ctx.lineTo(forkX+15,forkY);
+
+    ctx.closePath();
+
+    ctx.fill();
+
+
+    // Road center markings
+
+    ctx.setLineDash([25,30]);
+
+    line(960,720,960,1080,"#e7d8bb",5);
+
+    ctx.setLineDash([]);
+
+
+    // Left warning sign
+
+    roundedRect(150,410,200,100,12,"#473d35");
+
+    text("DANGER",250,450,25,"#ffcc83","center","bold");
+
+    text("WRONG WAY",250,482,15,"#ffffff");
+
+
+    // Right destination sign
+
+    roundedRect(1570,410,220,100,12,"#355a4a");
+
+    text("DESTINATION",1680,450,23,"#d9efc9","center","bold");
+
+    text("THE RIGHT PATH",1680,482,14,"#ffffff");
+
+
+    // Direction signs
+
+    if(t>15){
+
+        alpha(smooth(15,16,t),()=>{
+
+            text("← WRONG",480,700,30,"#ffdfbd","center","bold");
+
+            text("CORRECT →",1440,700,30,"#ffffff","center","bold");
+
+        });
 
     }
 
-    e.target.value = "";
-
-});
+}
 
 
-/* =====================================
-   SVG EXPORT
-===================================== */
+// ==========================================
+// TREES
+// ==========================================
 
-$("svgBtn").addEventListener("click",() => {
+function drawTree(x,y,s=1){
 
-    const clone = svg.cloneNode(true);
+    ctx.save();
 
-    const group = clone.querySelector("#objects");
+    ctx.translate(x,y);
 
-    group.innerHTML = "";
+    ctx.scale(s,s);
 
-    objects.forEach(obj => {
+    roundedRect(-13,0,26,100,5,"#684b39");
 
-        group.appendChild(drawObject(
+    circle(0,-40,75,"#3e684d");
 
-            animateObject(obj,currentFrame)
+    circle(-40,-75,55,"#507d58");
 
-        ));
+    circle(40,-75,55,"#507d58");
+
+    circle(0,-105,50,"#648b5e");
+
+    ctx.restore();
+
+}
+
+function drawTrees(){
+
+    drawTree(200,530,1.1);
+    drawTree(450,440,0.8);
+
+    drawTree(1480,490,0.9);
+    drawTree(1770,560,1.2);
+
+}
+
+
+// ==========================================
+// CHARACTER DRAWING
+// ==========================================
+
+function drawBrother(x,y,t,type,pointing=false){
+
+    ctx.save();
+
+    ctx.translate(x,y);
+
+    const sway = Math.sin(t*3)*3;
+
+    ctx.translate(0,sway);
+
+
+    const shirt = type==="truth" ? "#416c83" : "#9b634d";
+
+    const hair = "#392b26";
+
+
+    // Legs
+
+    line(-22,100,-35,195,"#303b40",22);
+
+    line(22,100,35,195,"#303b40",22);
+
+
+    // Shoes
+
+    roundedRect(-65,185,55,20,8,"#3b3430");
+
+    roundedRect(20,185,55,20,8,"#3b3430");
+
+
+    // Body
+
+    roundedRect(-52,-15,104,140,25,shirt);
+
+
+    // Shirt collar
+
+    line(-12,-10,0,15,"#e8d6b9",4);
+
+    line(12,-10,0,15,"#e8d6b9",4);
+
+
+    // Neck
+
+    roundedRect(-15,-55,30,45,8,"#dca37d");
+
+
+    // Arms
+
+    if(pointing){
+
+        line(-48,5,-85,55,shirt,22);
+
+        line(48,5,100,-45,shirt,22);
+
+        circle(100,-45,12,"#dca37d");
+
+    }else{
+
+        line(-48,5,-85,55,shirt,22);
+
+        line(48,5,85,55,shirt,22);
+
+        circle(-85,55,12,"#dca37d");
+
+        circle(85,55,12,"#dca37d");
+
+    }
+
+
+    // Head
+
+    circle(0,-95,48,"#e7b28c");
+
+
+    // Hair
+
+    ctx.fillStyle=hair;
+
+    ctx.beginPath();
+
+    ctx.arc(0,-112,48,Math.PI,Math.PI*2);
+
+    ctx.fill();
+
+
+    // Hair shape
+
+    circle(-28,-115,19,hair);
+
+    circle(27,-115,19,hair);
+
+
+    // Eyes
+
+    circle(-16,-96,5,"#342a25");
+
+    circle(16,-96,5,"#342a25");
+
+
+    // Eyebrows
+
+    line(-26,-110,-10,-113,hair,4);
+
+    line(10,-113,26,-110,hair,4);
+
+
+    // Nose
+
+    circle(0,-82,4,"#bd8064");
+
+
+    // Smile
+
+    ctx.strokeStyle="#75443a";
+
+    ctx.lineWidth=3;
+
+    ctx.beginPath();
+
+    ctx.arc(0,-76,11,0.1,Math.PI-0.1);
+
+    ctx.stroke();
+
+
+    // Identity badge
+
+    if(type==="truth"){
+
+        circle(0,40,13,"#b4d7c3");
+
+        text("T",0,46,16,"#274a40","center","bold");
+
+    }else{
+
+        circle(0,40,13,"#edb7a0");
+
+        text("L",0,46,16,"#704132","center","bold");
+
+    }
+
+
+    ctx.restore();
+
+}
+
+
+// ==========================================
+// TRAVELLER
+// ==========================================
+
+function drawTraveller(x,y,t,walk=0){
+
+    ctx.save();
+
+    ctx.translate(x,y);
+
+    const bounce=Math.abs(Math.sin(walk*5))*5;
+
+    ctx.translate(0,-bounce);
+
+
+    // Legs
+
+    const step=Math.sin(walk*5)*16;
+
+    line(-15,85,-25+step,180,"#343c49",24);
+
+    line(15,85,25-step,180,"#343c49",24);
+
+
+    // Shoes
+
+    roundedRect(-55+step,175,45,20,7,"#2e3037");
+
+    roundedRect(15-step,175,45,20,7,"#2e3037");
+
+
+    // Backpack
+
+    roundedRect(-52,-35,30,90,12,"#a45f3e");
+
+
+    // Body
+
+    roundedRect(-35,-35,70,125,18,"#d7a45f");
+
+
+    // Neck
+
+    roundedRect(-12,-65,24,35,8,"#dca17b");
+
+
+    // Head
+
+    circle(0,-92,37,"#e5b18c");
+
+
+    // Hair
+
+    ctx.fillStyle="#3b3029";
+
+    ctx.beginPath();
+
+    ctx.arc(0,-104,38,Math.PI,Math.PI*2);
+
+    ctx.fill();
+
+
+    // Eyes
+
+    circle(-13,-93,4,"#302923");
+
+    circle(13,-93,4,"#302923");
+
+
+    // Curious eyebrows
+
+    line(-22,-105,-10,-110,"#3b3029",4);
+
+    line(10,-110,22,-105,"#3b3029",4);
+
+
+    // Mouth
+
+    if(t>6 && t<12){
+
+        ctx.beginPath();
+
+        ctx.arc(0,-78,7,0,Math.PI*2);
+
+        ctx.fillStyle="#75443a";
+
+        ctx.fill();
+
+    }else{
+
+        line(-7,-79,7,-79,"#75443a",3);
+
+    }
+
+
+    // Traveller hat
+
+    ctx.fillStyle="#b68a53";
+
+    ctx.beginPath();
+
+    ctx.ellipse(0,-122,48,10,0,0,Math.PI*2);
+
+    ctx.fill();
+
+    roundedRect(-28,-145,56,25,7,"#b68a53");
+
+
+    ctx.restore();
+
+}
+
+
+// ==========================================
+// DESTINATION / TROUBLE
+// ==========================================
+
+function drawDestination(){
+
+    // Safe destination
+
+    circle(1680,290,55,"#f5dfaa");
+
+    roundedRect(1600,300,160,110,6,"#e0c59b");
+
+    ctx.fillStyle="#815f48";
+
+    ctx.beginPath();
+
+    ctx.moveTo(1575,310);
+
+    ctx.lineTo(1680,220);
+
+    ctx.lineTo(1785,310);
+
+    ctx.closePath();
+
+    ctx.fill();
+
+    roundedRect(1650,345,55,65,5,"#5a6654");
+
+
+    // Trouble area
+
+    circle(250,260,50,"#9b7770");
+
+    text("!",250,278,55,"#ffffff","center","bold");
+
+}
+
+
+// ==========================================
+// SPEECH BUBBLE
+// ==========================================
+
+function speechBubble(x,y,w,h,message,t,delay){
+
+    const appear=smooth(delay,delay+0.6,t);
+
+    if(appear<=0) return;
+
+    alpha(appear,()=>{
+
+        ctx.fillStyle="#fffaf0";
+
+        ctx.beginPath();
+
+        ctx.roundRect(x-w/2,y-h/2,w,h,20);
+
+        ctx.fill();
+
+
+        // Bubble tail
+
+        ctx.beginPath();
+
+        ctx.moveTo(x+30,y+h/2-5);
+
+        ctx.lineTo(x+65,y+h/2+30);
+
+        ctx.lineTo(x+60,y+h/2-5);
+
+        ctx.fill();
+
+
+        ctx.fillStyle="#28343d";
+
+        ctx.font="bold 24px Arial";
+
+        ctx.textAlign="center";
+
+        const words=message.split("\n");
+
+        words.forEach((word,i)=>{
+
+            ctx.fillText(
+                word,
+                x,
+                y+(i-(words.length-1)/2)*34+8
+            );
+
+        });
 
     });
 
-    const source = new XMLSerializer().serializeToString(clone);
+}
 
-    download(
 
-        "animation-frame.svg",
+// ==========================================
+// SCENE 1: INTRODUCTION
+// ==========================================
 
-        new Blob([source],{type:"image/svg+xml"})
+function sceneIntro(t){
 
+    const titleAlpha=1-smooth(2,3,t);
+
+    alpha(titleAlpha,()=>{
+
+        text(
+            "THE TWO BROTHERS",
+            960,250,
+            76,
+            "#fff4d8",
+            "center",
+            "bold"
+        );
+
+        text(
+            "A PUZZLE OF TRUTH AND LIES",
+            960,315,
+            24,
+            "#d5dfd2"
+        );
+
+    });
+
+}
+
+
+// ==========================================
+// SCENE 2: THE FORK
+// ==========================================
+
+function sceneFork(t){
+
+    const appear=smooth(2,3,t);
+
+    alpha(appear,()=>{
+
+        drawRoads(t);
+
+        drawTrees();
+
+        drawDestination();
+
+        const walk=smooth(2,3.8,t);
+
+        const travelerX=lerp(960,960,walk);
+
+        drawTraveller(
+            travelerX,
+            670,
+            t,
+            walk*3
+        );
+
+        text(
+            "One traveller reaches a fork in the road.",
+            960,120,
+            29,
+            "#ffffff"
+        );
+
+    });
+
+}
+
+
+// ==========================================
+// SCENE 3: THE BROTHERS
+// ==========================================
+
+function sceneBrothers(t){
+
+    const appear=smooth(3.5,4.5,t);
+
+    alpha(appear,()=>{
+
+        drawRoads(t);
+
+        drawTrees();
+
+        drawDestination();
+
+        drawTraveller(960,690,t,0);
+
+
+        // Brothers enter
+
+        const enter=smooth(3.5,5,t);
+
+        drawBrother(
+            lerp(700,700,enter),
+            630,
+            t,
+            "truth"
+        );
+
+        drawBrother(
+            lerp(1220,1220,enter),
+            630,
+            t,
+            "lie"
+        );
+
+
+        text(
+            "TWO BROTHERS STAND NEARBY",
+            960,120,
+            36,
+            "#fff4d8",
+            "center",
+            "bold"
+        );
+
+        speechBubble(
+            700,380,240,95,
+            "TRUTH",
+            t,4.5
+        );
+
+        speechBubble(
+            1220,380,240,95,
+            "LIES",
+            t,4.5
+        );
+
+    });
+
+}
+
+
+// ==========================================
+// SCENE 4: THE QUESTION
+// ==========================================
+
+function sceneQuestion(t){
+
+    const appear=smooth(5.8,6.5,t);
+
+    alpha(appear,()=>{
+
+        drawRoads(t);
+
+        drawTrees();
+
+        drawTraveller(960,690,t,0);
+
+        drawBrother(700,630,t,"truth");
+
+        drawBrother(1220,630,t,"lie");
+
+
+        text(
+            "YOU MAY ASK ONLY ONE QUESTION",
+            960,120,
+            34,
+            "#ffffff",
+            "center",
+            "bold"
+        );
+
+
+        // Question bubble
+
+        speechBubble(
+            960,320,
+            750,145,
+            "Which path would your brother say\nleads to the destination?",
+            t,8
+        );
+
+
+        // Traveller question mark
+
+        alpha(smooth(7,8,t),()=>{
+
+            text(
+                "?",
+                960,510,
+                100,
+                "#f7d88e",
+                "center",
+                "bold"
+            );
+
+        });
+
+    });
+
+}
+
+
+// ==========================================
+// SCENE 5: THE ANSWER
+// ==========================================
+
+function sceneAnswer(t){
+
+    const appear=smooth(8.8,9.5,t);
+
+    alpha(appear,()=>{
+
+        drawRoads(t);
+
+        drawTrees();
+
+        drawTraveller(960,690,t,0);
+
+
+        // Ask the truthful brother
+
+        drawBrother(
+            700,630,t,"truth",true
+        );
+
+        drawBrother(
+            1220,630,t,"lie"
+        );
+
+
+        text(
+            "THE BROTHER POINTS LEFT",
+            960,120,
+            38,
+            "#fff4d8",
+            "center",
+            "bold"
+        );
+
+
+        speechBubble(
+            700,355,390,110,
+            "HE WOULD SAY:\nTHE LEFT PATH",
+            t,9.5
+        );
+
+
+        alpha(smooth(11,12,t),()=>{
+
+            roundedRect(
+                640,810,640,70,15,
+                "rgba(25,35,40,0.85)"
+            );
+
+            text(
+                "BUT IS THAT THE CORRECT PATH?",
+                960,855,26,
+                "#ffffff",
+                "center",
+                "bold"
+            );
+
+        });
+
+    });
+
+}
+
+
+// ==========================================
+// SCENE 6: SOLUTION
+// ==========================================
+
+function sceneSolution(t){
+
+    const appear=smooth(12,13,t);
+
+    alpha(appear,()=>{
+
+        drawRoads(t);
+
+        drawTrees();
+
+        drawDestination();
+
+
+        // Brothers fade away
+
+        const brotherAlpha=1-smooth(13,14,t);
+
+        alpha(brotherAlpha,()=>{
+
+            drawBrother(700,630,t,"truth");
+
+            drawBrother(1220,630,t,"lie");
+
+        });
+
+
+        // Traveller moves right
+
+        const walk=smooth(13,17,t);
+
+        const travelerX=lerp(960,1530,walk);
+
+        const travelerY=lerp(690,810,walk);
+
+        drawTraveller(
+            travelerX,
+            travelerY,
+            t,
+            walk*8
+        );
+
+
+        // Correct path highlight
+
+        alpha(smooth(14,15,t),()=>{
+
+            ctx.strokeStyle="#d8f1a8";
+
+            ctx.lineWidth=12;
+
+            ctx.lineCap="round";
+
+            ctx.beginPath();
+
+            ctx.moveTo(960,650);
+
+            ctx.lineTo(1500,400);
+
+            ctx.stroke();
+
+        });
+
+
+        // Final explanation
+
+        alpha(smooth(15,16,t),()=>{
+
+            roundedRect(
+                470,100,980,125,20,
+                "rgba(16,35,40,0.88)"
+            );
+
+            text(
+                "CHOOSE THE OPPOSITE PATH!",
+                960,155,42,
+                "#d7f2a9",
+                "center",
+                "bold"
+            );
+
+            text(
+                "Both brothers would point to the wrong road.",
+                960,195,23,
+                "#ffffff"
+            );
+
+        });
+
+    });
+
+}
+
+
+// ==========================================
+// TIMELINE
+// ==========================================
+
+function render(t){
+
+    ctx.clearRect(0,0,WIDTH,HEIGHT);
+
+    drawBackground(t);
+
+
+    // Scene progression
+
+    if(t<2){
+
+        sceneIntro(t);
+
+    }
+
+    if(t>=2 && t<3.5){
+
+        sceneFork(t);
+
+    }
+
+    if(t>=3.5 && t<5.8){
+
+        sceneBrothers(t);
+
+    }
+
+    if(t>=5.8 && t<8.8){
+
+        sceneQuestion(t);
+
+    }
+
+    if(t>=8.8 && t<12){
+
+        sceneAnswer(t);
+
+    }
+
+    if(t>=12){
+
+        sceneSolution(t);
+
+    }
+
+
+    // Scene label
+
+    if(t<3.5){
+
+        sceneLabel.textContent="01 / THE FORK";
+
+    }else if(t<5.8){
+
+        sceneLabel.textContent="02 / THE BROTHERS";
+
+    }else if(t<8.8){
+
+        sceneLabel.textContent="03 / THE QUESTION";
+
+    }else if(t<12){
+
+        sceneLabel.textContent="04 / THE ANSWER";
+
+    }else{
+
+        sceneLabel.textContent="05 / THE SOLUTION";
+
+    }
+
+}
+
+
+// ==========================================
+// MAIN LOOP
+// ==========================================
+
+function animate(timestamp){
+
+    if(!playing) return;
+
+    if(!lastTime){
+
+        lastTime=timestamp;
+
+    }
+
+    const delta=Math.min(
+        (timestamp-lastTime)/1000,
+        0.05
     );
 
-});
+    lastTime=timestamp;
+
+    elapsed+=delta;
+
+    if(elapsed>=DURATION){
+
+        elapsed=DURATION;
+
+        playing=false;
+
+        playBtn.textContent="REPLAY";
+
+    }
+
+    render(elapsed);
+
+    if(playing){
+
+        requestAnimationFrame(animate);
+
+    }
+
+}
 
 
-/* =====================================
-   PNG EXPORT
-===================================== */
+// ==========================================
+// CONTROLS
+// ==========================================
 
-$("pngBtn").addEventListener("click",() => {
+playBtn.addEventListener("click",()=>{
 
-    const clone = svg.cloneNode(true);
+    if(elapsed>=DURATION){
 
-    const group = clone.querySelector("#objects");
+        elapsed=0;
 
-    group.innerHTML = "";
+    }
 
-    objects.forEach(obj => {
+    playing=!playing;
 
-        group.appendChild(drawObject(
+    if(playing){
 
-            animateObject(obj,currentFrame)
+        lastTime=0;
 
-        ));
+        playBtn.textContent="PAUSE";
 
-    });
+        requestAnimationFrame(animate);
 
-    const source = new XMLSerializer().serializeToString(clone);
+    }else{
 
-    const blob = new Blob([source],{
+        playBtn.textContent="PLAY";
 
-        type:"image/svg+xml;charset=utf-8"
-
-    });
-
-    const url = URL.createObjectURL(blob);
-
-    const image = new Image();
-
-    image.onload = () => {
-
-        const canvas = document.createElement("canvas");
-
-        canvas.width = 1920;
-
-        canvas.height = 1080;
-
-        const context = canvas.getContext("2d");
-
-        context.fillStyle = "white";
-
-        context.fillRect(0,0,1920,1080);
-
-        context.drawImage(image,0,0);
-
-        canvas.toBlob(png => {
-
-            download("animation-frame.png",png);
-
-            URL.revokeObjectURL(url);
-
-        },"image/png");
-
-    };
-
-    image.onerror = () => {
-
-        URL.revokeObjectURL(url);
-
-        alert("PNG export failed.");
-
-    };
-
-    image.src = url;
+    }
 
 });
 
 
-/* =====================================
-   INITIALIZE
-===================================== */
+restartBtn.addEventListener("click",()=>{
 
-saveHistory();
+    elapsed=0;
 
-renderAll();
+    playing=true;
 
-renderFrame(0);
+    lastTime=0;
+
+    playBtn.textContent="PAUSE";
+
+    render(0);
+
+    requestAnimationFrame(animate);
+
+});
+
+
+// ==========================================
+// START
+// ==========================================
+
+render(0);
+
+requestAnimationFrame(animate);
 
 </script>
 
 </body>
 </html>
+
